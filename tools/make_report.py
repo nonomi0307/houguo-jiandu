@@ -158,7 +158,7 @@ set_cell(cover.cell(4, 1), "【待填：班级 / 专业】", size=12, align=WD_A
 set_cell(cover.cell(5, 1), "【待填：手机 / 邮箱】", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(6, 1),
          ["https://github.com/nonomi0307/houguo-jiandu",
-          "（公开仓库，默认分支 main，8 次提交保留完整开发轨迹）"],
+          "（公开仓库，默认分支 main，提交历史按开发阶段逐步记录）"],
          size=10.5, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(7, 1),
          ["https://nonomi0307.github.io/houguo-jiandu/",
@@ -390,7 +390,7 @@ fill_zone("迭代过程中最大的一次技术挑战与解决思路", lambda: [
 repo = doc.tables[7]
 set_cell(repo.cell(0, 1), "houguo-jiandu", size=11)
 set_cell(repo.cell(1, 1), [
-    "https://github.com/nonomi0307/houguo-jiandu（公开仓库，默认分支 main，8 次提交）",
+    "https://github.com/nonomi0307/houguo-jiandu（公开仓库，默认分支 main，提交历史按开发阶段逐步记录）",
     "克隆：git clone https://github.com/nonomi0307/houguo-jiandu.git",
     "说明：本机无 git 可执行文件，且所在网络对 github.com 的 git 传输通道（POST /git-receive-pack）会重置连接；",
     "故改用 GitHub REST 的 Git Data API（blob → tree → commit → ref）逐个提交上传，提交信息、作者与提交时间与本地一致。"
@@ -491,7 +491,7 @@ fill_zone("（一）学习反思", lambda: [
     body("最直接的认识是：AI 能把代码写完，但不能替你决定哪句话可以说。项目里真正的分界线不在写代码，而在史料——哪条释文有底本、哪个数字有两说、哪个判断只是归纳。《食方》简 28 的“鬻”字，整理本释“鬻”，有考释文章改读“餬（糊）”，我们在释文栏用整理本、在按语里出异说，来回核了三遍。"),
     body("第二个体会是数据与页面分离的复利。最初把释文直接写进 HTML，改一个字要动页面、文档和报告三处，还常漏一处；改成 data/slips.tsv 单一来源、构建时校验之后，报告与页面引用的是同一份数据。工具省下的不是打字时间，是“对不对得上”的焦虑。"),
     body("第三个体会关于定量指标的分寸。我们原以为受众预设一定让研究者版句子更长，五卷均值确实如此（34.4 对 24.5），但卷一反过来：研究者版 28.3、中学生版 31.1，因为争议点被压进了一句长句。指标能指出差异在哪，解释差异为什么出现仍要靠读文本。"),
-    body("不足也有：图版缺失使“摹录”只能以字代形；RAG 语义检索因不做后端而搁置；三人协作没有走分支与 PR，提交历史由一人集中写入。若重做一遍，我会先把来源表和数据字典做扎实再动前端，并从第一周起按天提交，让 commit 真正承担过程留痕。"),
+    body("不足也有：图版缺失使“摹录”只能以字代形；RAG 语义检索因不做后端而搁置；两人协作没有走分支与 PR，提交历史由一人集中写入。若重做一遍，我会先把来源表和数据字典做扎实再动前端，并从第一周起按天提交，让 commit 真正承担过程留痕。"),
 ])
 
 # ---------- 16. 承诺与签名 ----------
