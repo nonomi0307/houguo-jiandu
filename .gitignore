@@ -1,0 +1,13 @@
+# 系统与缓存
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 构建与验校的中间产物
+shot_*.png
+*.log
+
+# 编辑器
+.vscode/
+.idea/
