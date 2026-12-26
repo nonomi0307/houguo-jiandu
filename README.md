@@ -47,6 +47,13 @@ python tools/build.py --check    # 只校验：id 唯一性、外键、来源完
 python tools/metrics.py          # 输出三种受众版本的四项指标，供文档与页面比对
 ```
 
+### 部署到 GitHub Pages
+```bash
+python tools/deploy_github.py --token ghp_xxx   # 建仓 + 推送历史 + 开启 Pages
+python tools/deploy_github.py --dry-run         # 只看会做什么
+```
+细节与手动方案见 `GITHUB-DEPLOY.md`。页面是单文件，Pages 不需要构建步骤。
+
 ## 四、目录结构
 
 ```
