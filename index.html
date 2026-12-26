@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一国之簿，一侯之食 · 西汉早期侯国简牍的数字叙事</title>
+<meta name="description" content="以沅陵虎溪山一号汉墓（第一代沅陵侯吴阳）为轴，把《计簿》《阎昭》《食方》三类简牍拆成四张知识图谱，沿七个叙事节点逐卷展开的数字人文作品。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#211c18;
+  --ink-2:#4a4038;
+  --ink-3:#7d7167;
+  --paper:#f3ead9;
+  --paper-2:#e9dcc6;
+  --paper-3:#dfd0b6;
+  --line:#c9b696;
+  --zhu:#9c2f22;
+  --zhu-soft:#c05a44;
+  --qing:#3c5c54;
+  --jin:#a98441;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#14100d;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(169,132,65,.16), transparent 70%),
+    radial-gradient(900px 500px at 90% 110%, rgba(156,47,34,.12), transparent 70%);
+}
+.scroll-shell{
+  position:relative;z-index:1;
+  max-width:1180px;margin:0 auto;
+  background:linear-gradient(180deg,#f7efdf 0%,#f2e8d6 40%,#efe3ce 100%);
+  box-shadow:0 0 0 1px rgba(169,132,65,.35),0 30px 80px rgba(0,0,0,.55);
+  border-left:18px solid #2a211a;
+  border-right:18px solid #2a211a;
+}
+.scroll-shell::before,.scroll-shell::after{
+  content:"";position:absolute;left:-18px;right:-18px;height:26px;
+  background:linear-gradient(180deg,#3d3128,#221a14 60%,#3d3128);
+  box-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.scroll-shell::before{top:0}
+.scroll-shell::after{bottom:0}
+main{position:relative}
+.wrap{padding:0 clamp(20px,5vw,72px)}
+
+/* ---------- 卷首 ---------- */
+.hero{
+  position:relative;
+  padding:clamp(48px,8vw,92px) clamp(20px,5vw,72px) 40px;
+  overflow:hidden;
+}
+.hero .seal{
+  position:absolute;right:clamp(24px,6vw,80px);top:clamp(48px,7vw,76px);
+  width:88px;height:88px;border:2px solid var(--zhu);
+  color:var(--zhu);border-radius:6px;
+  display:grid;grid-template-columns:1fr 1fr;place-items:center;
+  font-size:26px;line-height:1;letter-spacing:1px;
+  transform:rotate(-3deg);opacity:.9;
+  font-weight:600;
+}
+.hero .seal span{padding:2px}
+.eyebrow{
+  font-family:var(--sans);font-size:12px;letter-spacing:.42em;
+  color:var(--ink-3);text-transform:uppercase;margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(30px,5.2vw,54px);
+  line-height:1.28;margin:0 0 6px;font-weight:700;letter-spacing:.04em;
+}
+.hero h1 em{font-style:normal;color:var(--zhu)}
+.hero .sub{
+  font-size:clamp(15px,1.6vw,18px);color:var(--ink-2);margin:16px 0 26px;max-width:34em;
+}
+.hero .meta{
+  display:flex;flex-wrap:wrap;gap:10px 26px;font-family:var(--sans);font-size:13px;color:var(--ink-3);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;
+}
+.hero .meta b{color:var(--ink);font-weight:600}
+.hero .strip-row{
+  display:flex;gap:14px;margin-top:34px;align-items:flex-end;flex-wrap:wrap;
+}
+
+/* ---------- 竹简条 ---------- */
+.strip{
+  position:relative;
+  width:34px;min-height:150px;
+  background:linear-gradient(180deg,#d9c39a,#cdb387 12%,#d7c097 50%,#c8ad80 88%,#d9c39a);
+  border:1px solid #b99f74;border-radius:2px;
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:15px;line-height:1.25;color:#33251a;
+  padding:12px 6px;letter-spacing:.08em;
+  box-shadow:inset 0 0 12px rgba(120,88,50,.25),0 2px 6px rgba(0,0,0,.18);
+  cursor:default;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.strip:hover{transform:translateY(-6px);box-shadow:inset 0 0 12px rgba(120,88,50,.25),0 10px 18px rgba(0,0,0,.28)}
+.strip.short{min-height:104px}
+.strip .no{
+  writing-mode:horizontal-tb;position:absolute;left:50%;top:-20px;transform:translateX(-50%);
+  font-family:var(--sans);font-size:10px;color:#8a7654;white-space:nowrap;
+}
+
+/* ---------- 导航 ---------- */
+.rail{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:2px;overflow-x:auto;
+  background:rgba(42,33,26,.96);
+  padding:0 clamp(12px,3vw,28px);
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail a{
+  flex:0 0 auto;color:#d9c9ad;text-decoration:none;
+  font-family:var(--sans);font-size:13px;letter-spacing:.08em;
+  padding:13px 14px;border-bottom:2px solid transparent;white-space:nowrap;
+  transition:color .2s,border-color .2s;
+}
+.rail a:hover,.rail a.on{color:#f6eddc;border-bottom-color:var(--zhu-soft)}
+.rail .prog{
+  position:absolute;left:0;bottom:0;height:2px;background:var(--zhu-soft);width:0;
+  transition:width .15s linear;
+}
+
+/* ---------- 卷 ---------- */
+.scroll-sec{padding:clamp(46px,7vw,84px) 0 10px;border-top:1px solid var(--line)}
+.scroll-sec:first-of-type{border-top:none}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sec-no{
+  font-family:var(--sans);font-size:12px;letter-spacing:.34em;color:var(--zhu);
+  border:1px solid var(--zhu);padding:4px 9px;border-radius:2px;
+}
+.sec-title{font-size:clamp(24px,3.4vw,34px);margin:0;font-weight:700;letter-spacing:.06em}
+.sec-kicker{font-family:var(--sans);font-size:12px;color:var(--ink-3);letter-spacing:.06em;margin:10px 0 0}
+.lead{font-size:17px;color:var(--ink-2);max-width:46em;margin:20px 0 0}
+.lead::first-letter{font-size:1.1em}
+
+.quote{
+  margin:30px 0;padding:22px 26px;
+  background:linear-gradient(180deg,rgba(233,220,198,.7),rgba(223,208,182,.45));
+  border-left:3px solid var(--jin);
+  font-size:16px;color:var(--ink);
+}
+.quote .src{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ink-3)}
+
+.block-title{
+  font-size:15px;font-family:var(--sans);letter-spacing:.16em;
+  color:var(--zhu);margin:44px 0 14px;display:flex;align-items:center;gap:12px;
+}
+.block-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* 事实卡 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:12px}
+.fact{
+  background:rgba(255,252,245,.6);border:1px solid var(--line);border-radius:3px;
+  padding:14px 16px;font-size:14px;line-height:1.7;
+}
+.fact .k{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--qing);display:block;margin-bottom:4px}
+.fact .v{color:var(--ink)}
+.cite{
+  font-family:var(--sans);font-size:10px;color:var(--zhu);
+  border:1px solid rgba(156,47,34,.4);border-radius:2px;padding:0 4px;margin-left:4px;
+  cursor:pointer;vertical-align:super;line-height:1.5;text-decoration:none;
+}
+.cite:hover{background:rgba(156,47,34,.1)}
+
+/* 解说词 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:0}
+.tab{
+  font-family:var(--sans);font-size:13px;letter-spacing:.06em;
+  background:transparent;border:1px solid var(--line);color:var(--ink-2);
+  padding:8px 16px;border-radius:2px 2px 0 0;cursor:pointer;transition:.2s;
+}
+.tab:hover{border-color:var(--ink-3)}
+.tab.on{background:var(--ink);color:#f6eddc;border-color:var(--ink)}
+.narr-box{
+  background:rgba(255,252,245,.72);border:1px solid var(--line);border-top:2px solid var(--ink);
+  padding:26px clamp(18px,3vw,34px);font-size:16px;line-height:2;min-height:180px;
+}
+.narr-box p{margin:0 0 1em;text-indent:2em}
+.narr-box p:last-child{margin-bottom:0}
+.preset{
+  font-family:var(--sans);font-size:11px;color:var(--ink-3);
+  margin:12px 0 0;letter-spacing:.04em;
+}
+
+/* 风格指标 */
+.metrics{margin-top:16px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.metrics table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px}
+.metrics th,.metrics td{padding:9px 12px;text-align:right;border-bottom:1px solid rgba(201,182,150,.6)}
+.metrics th:first-child,.metrics td:first-child{text-align:left}
+.metrics thead th{background:rgba(42,33,26,.9);color:#e8dcc6;font-weight:500;letter-spacing:.06em}
+.metrics tbody tr:last-child td{border-bottom:none}
+.metrics tbody tr:nth-child(even){background:rgba(233,220,198,.35)}
+.metrics .bar{display:inline-block;height:6px;background:var(--zhu-soft);border-radius:3px;vertical-align:middle;margin-left:8px}
+.style-note{
+  margin:16px 0 0;padding:16px 18px;font-size:14px;color:var(--ink-2);
+  background:rgba(60,92,84,.06);border-left:3px solid var(--qing);
+}
+
+/* 释文对比 */
+.slip-list{display:flex;flex-direction:column;gap:14px}
+.slip{
+  border:1px solid var(--line);border-radius:3px;background:rgba(255,252,245,.55);
+  overflow:hidden;
+}
+.slip-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 16px;background:rgba(223,208,182,.5);border-bottom:1px solid var(--line);
+  font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-2);
+}
+.slip-head .doc{color:var(--ink);font-weight:500}
+.slip-body{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:0}
+.slip-body .col{padding:16px 18px;border-right:1px solid rgba(201,182,150,.55);font-size:14px;line-height:1.95}
+.slip-body .col:last-child{border-right:none}
+.slip-body h5{
+  margin:0 0 8px;font-family:var(--sans);font-size:10px;letter-spacing:.18em;
+  color:var(--ink-3);font-weight:500;
+}
+.slip-body .glyph{font-size:15px;letter-spacing:.06em;color:#5a4630}
+.slip-body .modern{color:var(--ink)}
+.slip-note{
+  padding:12px 18px;border-top:1px dashed var(--line);
+  font-size:13px;color:var(--ink-2);background:rgba(233,220,198,.3);
+}
+.slip-note b{color:var(--qing);font-weight:600;font-family:var(--sans);font-size:11px;letter-spacing:.1em}
+
+/* 出土场景 */
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.scene{border:1px solid var(--line);padding:14px 16px;font-size:14px;background:rgba(60,92,84,.04)}
+.scene .k{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--qing);display:block;margin-bottom:4px}
+
+/* 图谱 */
+.kg{
+  border:1px solid var(--line);border-radius:3px;background:
+    radial-gradient(circle at 50% 40%,rgba(255,252,245,.85),rgba(233,220,198,.5));
+  position:relative;overflow:hidden;
+}
+.kg-toolbar{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,252,245,.7);
+  font-family:var(--sans);font-size:12px;color:var(--ink-2);
+}
+.chip{
+  font-family:var(--sans);font-size:12px;padding:5px 11px;border-radius:99px;
+  border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer;
+}
+.chip:hover{border-color:var(--ink-3)}
+.chip.on{background:var(--ink);color:#f6eddc;border-color:var(--ink)}
+.kg canvas{display:block;width:100%;touch-action:none}
+.kg-legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;font-family:var(--sans);font-size:11px;color:var(--ink-3);border-top:1px solid rgba(201,182,150,.5)}
+.kg-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+.kg-detail{
+  margin-top:12px;border:1px solid var(--line);border-radius:3px;
+  background:rgba(255,252,245,.6);padding:16px 18px;min-height:96px;
+}
+.kg-detail .t{font-size:18px;font-weight:600;margin:0 0 4px}
+.kg-detail .ty{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--zhu);margin-bottom:10px}
+.kg-detail .g{font-size:14px;color:var(--ink-2);margin:0 0 10px}
+.kg-detail .rel{font-size:13px;color:var(--ink-2);margin:0;padding-left:0;list-style:none}
+.kg-detail .rel li{padding:3px 0;border-bottom:1px dotted rgba(201,182,150,.7)}
+.kg-detail .rel li:last-child{border-bottom:none}
+.kg-detail .rel b{color:var(--qing);font-weight:600}
+.kg-detail .empty{color:var(--ink-3);font-size:14px;font-family:var(--sans)}
+
+/* 搜索 */
+.search-bar{
+  display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap;
+}
+.search-bar input{
+  flex:1 1 220px;min-width:160px;font-family:var(--sans);font-size:14px;
+  padding:10px 14px;border:1px solid var(--line);border-radius:2px;background:rgba(255,252,245,.8);
+  color:var(--ink);
+}
+.search-bar input:focus{outline:2px solid rgba(156,47,34,.3);border-color:var(--zhu)}
+.hits{font-family:var(--sans);font-size:12px;color:var(--ink-3)}
+.hit-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.hit{
+  display:flex;gap:10px;align-items:baseline;font-size:13px;
+  padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:rgba(255,252,245,.5);
+  cursor:pointer;text-align:left;font-family:var(--sans);color:var(--ink-2);
+}
+.hit:hover{border-color:var(--zhu);color:var(--ink)}
+.hit .tg{font-size:10px;letter-spacing:.1em;color:var(--zhu);border:1px solid rgba(156,47,34,.35);padding:0 4px;border-radius:2px}
+
+/* 总览页 */
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{
+  border:1px solid var(--line);border-radius:3px;padding:18px;background:rgba(255,252,245,.6);
+}
+.card h4{margin:0 0 6px;font-size:17px}
+.card .n{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--zhu)}
+.card p{margin:6px 0 0;font-size:13px;color:var(--ink-2);line-height:1.75}
+
+table.plain{width:100%;border-collapse:collapse;font-size:13px;font-family:var(--sans);margin-top:10px}
+table.plain th,table.plain td{border-bottom:1px solid rgba(201,182,150,.7);padding:9px 10px;text-align:left;vertical-align:top}
+table.plain th{background:rgba(42,33,26,.88);color:#e8dcc6;font-weight:500;letter-spacing:.05em}
+table.plain tr:nth-child(even) td{background:rgba(233,220,198,.3)}
+table.plain td a{color:var(--zhu);text-decoration:none;border-bottom:1px dotted var(--zhu);white-space:nowrap}
+table.plain td:last-child,table.plain th:last-child{white-space:nowrap}
+table.plain td a:hover{border-bottom-style:solid}
+
+ol.method,ul.method{padding-left:1.3em;font-size:15px;color:var(--ink-2)}
+ol.method li,ul.method li{margin-bottom:.6em;line-height:1.85}
+
+footer{
+  margin-top:70px;padding:34px clamp(20px,5vw,72px) 46px;
+  border-top:1px solid var(--line);font-family:var(--sans);font-size:12px;color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+
+/* 淡入（默认可见：不依赖脚本，打印与截图也正常） */
+@keyframes secIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll-sec{animation:secIn .7s ease both}
+.fade{opacity:1}
+@media (prefers-reduced-motion:reduce){.scroll-sec{animation:none}}
+
+@media (max-width:760px){
+  .scroll-shell{border-left-width:8px;border-right-width:8px}
+  .scroll-shell::before,.scroll-shell::after{left:-8px;right:-8px}
+  .slip-body{grid-template-columns:1fr}
+  .slip-body .col{border-right:none;border-bottom:1px solid rgba(201,182,150,.55)}
+  .hero .seal{width:66px;height:66px;font-size:19px;top:auto;bottom:26px;opacity:.75}
+  body{font-size:15px}
+}
+@media print{
+  body{background:#fff}
+  .rail,.search-bar,.kg-toolbar,.tabs{display:none}
+  .scroll-shell{box-shadow:none;border:none}
+}
+
+</style>
+</head>
+<body>
+<div class="scroll-shell">
+  <div id="app"></div>
+</div>
+<script>
+const DATA = {"entities":[{"id":"E_HX","label":"虎溪山一号汉墓","type":"墓葬","theme":"site","gloss":"湖南沅陵县城关镇西、沅水左岸；1999年6—9月抢救性发掘；长方形竖穴土坑墓，带斜坡墓道","source":"src_ncha"},{"id":"E_WY","label":"吴阳","type":"人物","theme":"site","gloss":"长沙王吴臣之子；高后元年（前187）受封第一代沅陵侯，文帝后元二年（前162）卒，在位25年","source":"src_voc"},{"id":"E_WC","label":"吴臣","type":"人物","theme":"site","gloss":"长沙王，吴阳之父","source":"src_voc"},{"id":"E_CSG","label":"长沙国","type":"政区","theme":"site","gloss":"汉初诸侯王国，沅陵侯国在其统属脉络之内","source":"src_voc"},{"id":"E_YLH","label":"沅陵侯国","type":"政区","theme":"site","gloss":"汉高后元年始封，都沅陵；秦时属黔中郡，汉高祖五年改武陵郡、始置沅陵县","source":"src_thepaper"},{"id":"E_YL","label":"沅陵","type":"地名","theme":"site","gloss":"今湖南沅陵县，沅水与酉水交汇处","source":"src_whu"},{"id":"E_YS","label":"沅水","type":"水系","theme":"site","gloss":"侯国对外交通的主要水路，计簿记有“其四百卅二里沅水”","source":"src_wei"},{"id":"E_YZY","label":"墨玉印章“吴阳”","type":"器物","theme":"site","gloss":"内棺中部出土，阴刻篆体，是判定墓主的关键证据","source":"src_ncha"},{"id":"E_MWD1","label":"马王堆一号汉墓","type":"墓葬","theme":"site","gloss":"轪侯夫人墓，1972年发掘；出土遣策竹简312枚、木楬49枚","source":"src_hnkgs"},{"id":"E_MWD3","label":"马王堆三号汉墓","type":"墓葬","theme":"site","gloss":"轪侯之子墓；出土竹木简610枚，含遣策410枚、医书200枚","source":"src_wanfang"},{"id":"E_XH","label":"轪侯家族","type":"人物","theme":"site","gloss":"马王堆一、三号墓的墓主家族，与沅陵侯同属汉初列侯","source":"src_hnkgs"},{"id":"E_SGD","label":"阜阳双古堆一号汉墓","type":"墓葬","theme":"site","gloss":"安徽阜阳；两座带封土、斜坡墓道的“甲”字形竖穴土坑木椁墓，相距17.7米；1977年发掘","source":"src_ah"},{"id":"E_XHZ","label":"夏侯灶","type":"人物","theme":"site","gloss":"第二代汝阴侯，文帝前元十五年（前165）卒，双古堆M1墓主","source":"src_cuhk"},{"id":"E_XHY","label":"夏侯婴","type":"人物","theme":"site","gloss":"西汉开国功臣，高帝六年（前201）封汝阴侯，在位29年","source":"src_ah"},{"id":"E_RYH","label":"汝阴侯国","type":"政区","theme":"site","gloss":"都邑“汝阴城”在今阜阳老北城","source":"src_ah"},{"id":"E_JB","label":"《计簿》","type":"文书","theme":"gov","gloss":"整理者初称“黄簿”；共241枚（段），整简120枚，简长14、宽0.7、厚0.1厘米，两道编绳","source":"src_whu"},{"id":"E_HB","label":"“黄簿”（旧称）","type":"文书","theme":"gov","gloss":"“黄簿”之名非原简标题，系整理者所拟；学者主张其性质为沅陵侯国的上计簿","source":"src_ruc"},{"id":"E_SJ","label":"上计","type":"制度","theme":"gov","gloss":"秦汉郡县体制下向上级呈报年度统计的文书的制度；侯国是否行郡县式上计尚有讨论","source":"src_wei"},{"id":"E_HK","label":"户口","type":"统计项","theme":"gov","gloss":"计簿按乡、里、聚统计户数与口数","source":"src_wei"},{"id":"E_TM","label":"田亩赋税","type":"统计项","theme":"gov","gloss":"计簿记田亩顷数、租税收入及其增减","source":"src_thepaper"},{"id":"E_GN","label":"耕牛与牲畜","type":"统计项","theme":"gov","gloss":"计簿记大型牲畜（如耕牛）数量及增减原因","source":"src_thepaper"},{"id":"E_LM","label":"经济林木","type":"统计项","theme":"gov","gloss":"计簿记梨、梅等经济林木的数量与增减","source":"src_thepaper"},{"id":"E_BJ","label":"兵甲船只","type":"统计项","theme":"gov","gloss":"计簿记兵甲、船只等军备与运力","source":"src_thepaper"},{"id":"E_JU","label":"聚","type":"聚落","theme":"gov","gloss":"小于乡、里的自然聚落，如“泣聚”","source":"src_wei"},{"id":"E_LI","label":"里","type":"聚落","theme":"gov","gloss":"户口统计的基本单位之一","source":"src_wei"},{"id":"E_TING","label":"亭","type":"机构","theme":"gov","gloss":"交通线上的治安与邮驿节点，计簿记“亭聚”","source":"src_wei"},{"id":"E_YI","label":"邮驿","type":"制度","theme":"gov","gloss":"计簿记“往来长安的路线和水陆里程”","source":"src_thepaper"},{"id":"E_CA","label":"长安","type":"地名","theme":"gov","gloss":"汉都，侯国上计与朝请的目的地","source":"src_wei"},{"id":"E_HG","label":"函谷关","type":"地名","theme":"gov","gloss":"自沅陵赴长安取道函谷关","source":"src_wei"},{"id":"E_BG","label":"不更","type":"身分","theme":"gov","gloss":"秦汉二十等爵第四级；计簿统计“不更五十九人”","source":"src_wei"},{"id":"E_ML","label":"免老","type":"身分","theme":"gov","gloss":"依年龄免除徭役者","source":"src_wei"},{"id":"E_WL","label":"睆老","type":"身分","theme":"gov","gloss":"依年龄减役者，与免老并见于计簿户籍类统计","source":"src_wei"},{"id":"E_BL","label":"罢癃","type":"身分","theme":"gov","gloss":"指残疾、病弱而依律优免者","source":"src_wei"},{"id":"E_FS","label":"复算","type":"制度","theme":"gov","gloss":"依法复除算赋；计簿记“复算百七十，多前四，以产子故”","source":"src_wei"},{"id":"E_XS","label":"侯相与吏员","type":"职官","theme":"gov","gloss":"计簿记“吏员人数”，侯国行政的实际执行者","source":"src_thepaper"},{"id":"E_QM","label":"泣聚","type":"聚落","theme":"gov","gloss":"计簿所见聚落，有134户、521口","source":"src_wei"},{"id":"E_LL","label":"水陆里程","type":"统计项","theme":"gov","gloss":"侯廷至长安3219里，其中432里为沅水水路","source":"src_wei"},{"id":"E_YZ","label":"《阎昭》","type":"文书","theme":"cal","gloss":"出土于北边箱，简长27厘米，共802枚；上篇163枚、下篇639枚；三道编绳","source":"src_whu"},{"id":"E_YZS","label":"《阎氏五胜》","type":"篇目","theme":"cal","gloss":"《阎昭》上篇篇目之一，讲五行相胜与举事宜忌","source":"src_whu"},{"id":"E_YZSH","label":"《阎氏五生》","type":"篇目","theme":"cal","gloss":"《阎昭》上篇篇目之一","source":"src_whu"},{"id":"E_YZCR","label":"《阎氏乘日》","type":"篇目","theme":"cal","gloss":"《阎昭》下篇主体，征引历史人物与事件","source":"src_whu"},{"id":"E_XIAOHAO","label":"小耗","type":"数术概念","theme":"cal","gloss":"太岁系统中的“虚耗之神”，主损耗、虚惊，见《协纪辨方书·义例》","source":"src_bsm8348"},{"id":"E_DAHAO","label":"大耗","type":"数术概念","theme":"cal","gloss":"与“小耗”对举的凶神","source":"src_bsm8348"},{"id":"E_TY","label":"天一（式占）","type":"数术概念","theme":"cal","gloss":"式占神煞体系中的“天一”，与五胜、乘日同属阴阳数术","source":"src_bsm8348"},{"id":"E_WX","label":"五行相胜","type":"数术概念","theme":"cal","gloss":"以水、火、金、木相胜推演吉凶的基本框架","source":"src_bsm8353"},{"id":"E_ZR","label":"择日","type":"数术概念","theme":"cal","gloss":"按日辰吉凶决定娶妇、迁徙、出仕、兴师等行事","source":"src_bsm8348"},{"id":"E_MZ","label":"闾昭","type":"人物","theme":"cal","gloss":"疑即《汉书·艺文志》所记“猛子闾昭”之“闾昭”，《阎昭》或以之为名","source":"src_thepaper"},{"id":"E_LSRW","label":"历史人物征引","type":"人物","theme":"cal","gloss":"《阎昭》下篇提到陈胜、项籍、章邯、臧荼等，具补史价值","source":"src_thepaper"},{"id":"E_RS","label":"《汉初闰朔表》（阜阳）","type":"篇目","theme":"cal","gloss":"阜阳双古堆所出历法类文献，可与《阎昭》择日系统对照","source":"src_thepaper_fy"},{"id":"E_SF","label":"《食方》","type":"文书","theme":"food","gloss":"整理者初称“美食方”；残简300余枚、约2000字；复原整简长46、宽0.8、厚0.1厘米，三道编绳","source":"src_xinhua"},{"id":"E_YU","label":"鬻（餬/糊）","type":"烹饪法","theme":"food","gloss":"以少量米麦熬成的稠糊；整理本释“鬻”，高一致读“餬”","source":"src_bsm8366"},{"id":"E_JUN","label":"臇","type":"烹饪法","theme":"food","gloss":"少汁的肉羹，《楚辞·招魂》王逸注“臇，小臛也”","source":"src_bsm8366"},{"id":"E_YUE","label":"瀹","type":"烹饪法","theme":"food","gloss":"沸汤中稍煮即出，近今之焯、汆","source":"src_bsm8366"},{"id":"E_NIANG","label":"釀","type":"烹饪法","theme":"food","gloss":"把米、酱、姜等填进禽腹再煮，《礼记·内则》《齐民要术》一脉相承","source":"src_bsm8366"},{"id":"E_JI","label":"韲（齏）","type":"烹饪法","theme":"food","gloss":"细切后以醋酱拌和，郑玄注“凡醯醬所和，細切爲齏”","source":"src_bsm8366"},{"id":"E_ZHENG","label":"蒸饭","type":"烹饪法","theme":"food","gloss":"淘洗至水清、沥干、反复正反蒸制，追求米饭口感","source":"src_xinhua"},{"id":"E_HU","label":"鵠（鸿鹄）","type":"食材","theme":"food","gloss":"天鹅，见于“为鵠鬻方”“釀鵠”","source":"src_bsm8366"},{"id":"E_NIU","label":"牛","type":"食材","theme":"food","gloss":"“肥牛”“牛肩掌肉”，用于鬻与臇","source":"src_bsm8366"},{"id":"E_YANG","label":"羊","type":"食材","theme":"food","gloss":"“为羊臇方”","source":"src_bsm8366"},{"id":"E_LU","label":"鹿胃","type":"食材","theme":"food","gloss":"“为鹿瀹方”所取部位，今之鹿肚","source":"src_bsm8366"},{"id":"E_ZHI","label":"雡","type":"食材","theme":"food","gloss":"鸟之大雏或小鸡，肉嫩宜焯","source":"src_bsm8366"},{"id":"E_YUYU","label":"魚","type":"食材","theme":"food","gloss":"“为魚鬻方”","source":"src_bsm8366"},{"id":"E_NM","label":"糯米","type":"食材","theme":"food","gloss":"“入糯米半升”，用于酿煮时增稠","source":"src_bsm8366"},{"id":"E_RJ","label":"肉醬（滓）","type":"调味","theme":"food","gloss":"肉酱及其沉淀的渣，是《食方》最常用的鲜味来源","source":"src_bsm8366"},{"id":"E_JIANG","label":"薑","type":"调味","theme":"food","gloss":"简文作“橿”，去腥提味","source":"src_bsm8366"},{"id":"E_YAN","label":"鹽","type":"调味","theme":"food","gloss":"与酒、枣并用的基本调味","source":"src_bsm8366"},{"id":"E_JIU","label":"美酒","type":"调味","theme":"food","gloss":"“和以美酒”，兼作液体与调味","source":"src_bsm8366"},{"id":"E_ZAO","label":"棗","type":"调味","theme":"food","gloss":"提供甜味与果香","source":"src_bsm8366"},{"id":"E_QING","label":"菁（芜菁）","type":"食材","theme":"food","gloss":"“为菁韲方，菁十三斤”","source":"src_bsm8366"},{"id":"E_JIUCAI","label":"韭","type":"食材","theme":"food","gloss":"“韭十斤”，用于制齑","source":"src_bsm8366"},{"id":"E_DING","label":"鼎","type":"器具","theme":"food","gloss":"煮食主器，“更以水洎鼎”","source":"src_bsm8366"},{"id":"E_ANG","label":"盎","type":"器具","theme":"food","gloss":"盛饭之器，蒸好的饭“出置盎中”","source":"src_xinhua"},{"id":"E_ZENG","label":"甑","type":"器具","theme":"food","gloss":"蒸具，蒸饭需正反各蒸","source":"src_xinhua"},{"id":"E_WEI","label":"煨（文火）","type":"火候","theme":"food","gloss":"“以煨煨之”，文火慢烤使汁不流失","source":"src_bsm8366"},{"id":"E_TIAO","label":"食谱条数","type":"统计项","theme":"food","gloss":"《食方》现存内容多达155条","source":"src_sohu"},{"id":"E_WW","label":"《万物》","type":"文书","theme":"occ","gloss":"阜阳双古堆所出方技类文献，残简133片，载药110余种、疾病40余种","source":"src_163"},{"id":"E_XD","label":"《刑德》（阜阳）","type":"篇目","theme":"occ","gloss":"阴阳刑德类数术文献，与马王堆帛书《刑德》可对照","source":"src_thepaper_fy"},{"id":"E_RS2","label":"《日书》（阜阳）","type":"篇目","theme":"occ","gloss":"择日类文献，与虎溪山《阎昭》同类","source":"src_thepaper_fy"},{"id":"E_XGJ","label":"《相狗经》","type":"篇目","theme":"occ","gloss":"相畜类实用文献","source":"src_thepaper_fy"},{"id":"E_XQ","label":"《行气》","type":"篇目","theme":"occ","gloss":"导引行气类文献","source":"src_thepaper_fy"},{"id":"E_GAP","label":"侯国墓葬未见成篇律令","type":"缺口","theme":"occ","gloss":"虎溪山、双古堆均未出成篇律令；侯国的“治”主要见于簿籍与数术，与睡虎地、张家山等律令简形成对照","source":"src_whu"}],"relations":[{"head":"E_WC","rel":"之子","tail":"E_WY","theme":"site","source":"src_voc"},{"head":"E_CSG","rel":"统属","tail":"E_YLH","theme":"site","source":"src_voc"},{"head":"E_WY","rel":"受封为","tail":"E_YLH","theme":"site","source":"src_voc"},{"head":"E_HX","rel":"出土","tail":"E_YZY","theme":"site","source":"src_ncha"},{"head":"E_YZY","rel":"证明墓主为","tail":"E_WY","theme":"site","source":"src_ncha"},{"head":"E_HX","rel":"随葬","tail":"E_YLH","theme":"site","source":"src_thepaper"},{"head":"E_HX","rel":"出土","tail":"E_JB","theme":"site","source":"src_whu"},{"head":"E_HX","rel":"出土","tail":"E_YZ","theme":"site","source":"src_whu"},{"head":"E_HX","rel":"出土","tail":"E_SF","theme":"site","source":"src_whu"},{"head":"E_XHY","rel":"之子","tail":"E_XHZ","theme":"site","source":"src_ah"},{"head":"E_XHZ","rel":"葬于","tail":"E_SGD","theme":"site","source":"src_cuhk"},{"head":"E_RYH","rel":"治所设于","tail":"E_SGD","theme":"site","source":"src_ah"},{"head":"E_SGD","rel":"出土","tail":"E_WW","theme":"site","source":"src_163"},{"head":"E_SGD","rel":"出土","tail":"E_XD","theme":"site","source":"src_thepaper_fy"},{"head":"E_SGD","rel":"出土","tail":"E_RS2","theme":"site","source":"src_thepaper_fy"},{"head":"E_SGD","rel":"出土","tail":"E_XGJ","theme":"site","source":"src_thepaper_fy"},{"head":"E_SGD","rel":"出土","tail":"E_XQ","theme":"site","source":"src_thepaper_fy"},{"head":"E_MWD1","rel":"同属","tail":"E_XH","theme":"site","source":"src_hnkgs"},{"head":"E_MWD3","rel":"同属","tail":"E_XH","theme":"site","source":"src_hnkgs"},{"head":"E_YLH","rel":"位于","tail":"E_YL","theme":"site","source":"src_whu"},{"head":"E_YL","rel":"临","tail":"E_YS","theme":"site","source":"src_whu"},{"head":"E_JB","rel":"呈送","tail":"E_SJ","theme":"gov","source":"src_ruc"},{"head":"E_SJ","rel":"受计于","tail":"E_CA","theme":"gov","source":"src_wei"},{"head":"E_YLH","rel":"呈报","tail":"E_JB","theme":"gov","source":"src_wei"},{"head":"E_JB","rel":"统计","tail":"E_HK","theme":"gov","source":"src_wei"},{"head":"E_JB","rel":"统计","tail":"E_TM","theme":"gov","source":"src_thepaper"},{"head":"E_JB","rel":"统计","tail":"E_GN","theme":"gov","source":"src_thepaper"},{"head":"E_JB","rel":"统计","tail":"E_LM","theme":"gov","source":"src_thepaper"},{"head":"E_JB","rel":"统计","tail":"E_BJ","theme":"gov","source":"src_thepaper"},{"head":"E_JB","rel":"统计","tail":"E_XS","theme":"gov","source":"src_thepaper"},{"head":"E_JB","rel":"统计","tail":"E_FS","theme":"gov","source":"src_wei"},{"head":"E_JB","rel":"统计","tail":"E_LL","theme":"gov","source":"src_wei"},{"head":"E_JB","rel":"按聚落统计","tail":"E_JU","theme":"gov","source":"src_wei"},{"head":"E_JB","rel":"按里统计","tail":"E_LI","theme":"gov","source":"src_wei"},{"head":"E_JU","rel":"例见","tail":"E_QM","theme":"gov","source":"src_wei"},{"head":"E_HK","rel":"分列","tail":"E_JU","theme":"gov","source":"src_wei"},{"head":"E_LL","rel":"途经","tail":"E_HG","theme":"gov","source":"src_wei"},{"head":"E_LL","rel":"包含水路","tail":"E_YS","theme":"gov","source":"src_wei"},{"head":"E_LL","rel":"终点","tail":"E_CA","theme":"gov","source":"src_wei"},{"head":"E_YI","rel":"连接","tail":"E_TING","theme":"gov","source":"src_thepaper"},{"head":"E_TING","rel":"设于","tail":"E_JU","theme":"gov","source":"src_wei"},{"head":"E_BG","rel":"同册分列","tail":"E_ML","theme":"gov","source":"src_wei"},{"head":"E_BG","rel":"同册分列","tail":"E_WL","theme":"gov","source":"src_wei"},{"head":"E_BG","rel":"同册分列","tail":"E_BL","theme":"gov","source":"src_wei"},{"head":"E_HK","rel":"区分身分","tail":"E_BL","theme":"gov","source":"src_wei"},{"head":"E_FS","rel":"因生育增减","tail":"E_HK","theme":"gov","source":"src_wei"},{"head":"E_HB","rel":"实即","tail":"E_JB","theme":"gov","source":"src_ruc"},{"head":"E_YZ","rel":"含篇目","tail":"E_YZS","theme":"cal","source":"src_whu"},{"head":"E_YZ","rel":"含篇目","tail":"E_YZSH","theme":"cal","source":"src_whu"},{"head":"E_YZ","rel":"含篇目","tail":"E_YZCR","theme":"cal","source":"src_whu"},{"head":"E_YZS","rel":"以","tail":"E_WX","theme":"cal","source":"src_bsm8353"},{"head":"E_YZS","rel":"推演","tail":"E_ZR","theme":"cal","source":"src_bsm8348"},{"head":"E_YZS","rel":"神煞","tail":"E_XIAOHAO","theme":"cal","source":"src_bsm8348"},{"head":"E_YZS","rel":"神煞","tail":"E_DAHAO","theme":"cal","source":"src_bsm8348"},{"head":"E_YZS","rel":"依托","tail":"E_TY","theme":"cal","source":"src_bsm8348"},{"head":"E_XIAOHAO","rel":"与","tail":"E_DAHAO","theme":"cal","source":"src_bsm8348"},{"head":"E_ZR","rel":"用于","tail":"E_YZCR","theme":"cal","source":"src_whu"},{"head":"E_YZCR","rel":"征引","tail":"E_LSRW","theme":"cal","source":"src_thepaper"},{"head":"E_YZ","rel":"得名于","tail":"E_MZ","theme":"cal","source":"src_thepaper"},{"head":"E_RS","rel":"同属历法数术","tail":"E_ZR","theme":"cal","source":"src_thepaper_fy"},{"head":"E_SF","rel":"载有","tail":"E_YU","theme":"food","source":"src_bsm8366"},{"head":"E_SF","rel":"载有","tail":"E_JUN","theme":"food","source":"src_bsm8366"},{"head":"E_SF","rel":"载有","tail":"E_YUE","theme":"food","source":"src_bsm8366"},{"head":"E_SF","rel":"载有","tail":"E_NIANG","theme":"food","source":"src_bsm8366"},{"head":"E_SF","rel":"载有","tail":"E_JI","theme":"food","source":"src_bsm8366"},{"head":"E_SF","rel":"载有","tail":"E_ZHENG","theme":"food","source":"src_xinhua"},{"head":"E_SF","rel":"总计","tail":"E_TIAO","theme":"food","source":"src_sohu"},{"head":"E_YU","rel":"主料","tail":"E_HU","theme":"food","source":"src_bsm8366"},{"head":"E_YU","rel":"主料","tail":"E_NIU","theme":"food","source":"src_bsm8366"},{"head":"E_YU","rel":"主料","tail":"E_YUYU","theme":"food","source":"src_bsm8366"},{"head":"E_JUN","rel":"主料","tail":"E_NIU","theme":"food","source":"src_bsm8366"},{"head":"E_JUN","rel":"主料","tail":"E_YANG","theme":"food","source":"src_bsm8366"},{"head":"E_YUE","rel":"主料","tail":"E_LU","theme":"food","source":"src_bsm8366"},{"head":"E_YUE","rel":"主料","tail":"E_ZHI","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"填入","tail":"E_NM","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"填入","tail":"E_RJ","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"填入","tail":"E_JIANG","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"主料","tail":"E_HU","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"调味","tail":"E_JIU","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"调味","tail":"E_YAN","theme":"food","source":"src_bsm8366"},{"head":"E_NIANG","rel":"调味","tail":"E_ZAO","theme":"food","source":"src_bsm8366"},{"head":"E_JI","rel":"主料","tail":"E_QING","theme":"food","source":"src_bsm8366"},{"head":"E_JI","rel":"主料","tail":"E_JIUCAI","theme":"food","source":"src_bsm8366"},{"head":"E_RJ","rel":"调味","tail":"E_HU","theme":"food","source":"src_bsm8366"},{"head":"E_WEI","rel":"火候","tail":"E_YU","theme":"food","source":"src_bsm8366"},{"head":"E_YU","rel":"用器","tail":"E_DING","theme":"food","source":"src_bsm8366"},{"head":"E_ZHENG","rel":"用器","tail":"E_ZENG","theme":"food","source":"src_xinhua"},{"head":"E_ZHENG","rel":"盛于","tail":"E_ANG","theme":"food","source":"src_xinhua"},{"head":"E_WW","rel":"载药","tail":"E_XQ","theme":"occ","source":"src_163"},{"head":"E_WW","rel":"属方技","tail":"E_GAP","theme":"occ","source":"src_163"},{"head":"E_GAP","rel":"对照","tail":"E_JB","theme":"occ","source":"src_whu"},{"head":"E_YLH","rel":"治理凭借","tail":"E_GAP","theme":"occ","source":"src_whu"}],"slips":[{"id":"S07","theme":"gov","doc":"《计簿》（整理者初称“黄簿”）","no":"99","glyph":"廷到長安道函浴三千二百一十九里其四百卅二里沅水","reading":"廷到長安道函谷三千二百一十九里，其四百卅二里沅水","modern":"自侯廷至长安，取道函谷关，全程三千二百一十九里；其中四百三十二里为沅水水路。","note":"“函浴”读“函谷”。此简是侯国与中央王朝之间水陆交通里程的直接记录，可与同批简所记亭聚、邮驿相参。","source":"src_wei"},{"id":"S08","theme":"gov","doc":"《计簿》","no":"101","glyph":"泣聚戶百卅四口五百廿一人","reading":"泣聚戶百卅四，口五百廿一人","modern":"泣聚有134户、521口。","note":"“聚”是小于乡、里的自然聚落。此简为侯国按聚落统计户口的实例。","source":"src_wei"},{"id":"S09","theme":"gov","doc":"《计簿》","no":"98","glyph":"復算百七十多前四以產子故","reading":"復算百七十，多前四，以產子故","modern":"依法复除算赋者170人，比上一年多4人，原因是生育。","note":"“复算”即复除算赋；“多前”“如前”是与上一年度比较的固定用语。","source":"src_wei"},{"id":"S10","theme":"gov","doc":"《计簿》","no":"100","glyph":"不更五十九人其二人免老一人脘老十三人罷？","reading":"不更五十九人，其二人免老，一人睆老，十三人罷癃","modern":"爵为“不更”者59人，其中2人免老、1人睆老、13人罢癃（残疾）。","note":"免老、睆老为依年龄免役之制，罢癃指残疾。此简把爵级与身分、役籍并置统计，是侯国“治民”的具体切口。","source":"src_wei"},{"id":"S11","theme":"gov","doc":"《计簿》","no":"97","glyph":"□方九十五如前","reading":"□方九十五，如前","modern":"某项统计为九十五，与上一年相同。","note":"简首残泐，统计对象与计量单位不详，只可判断属年度对比项，不宜悬测。","source":"src_wei"},{"id":"S12","theme":"cal","doc":"《阎昭》上篇（原称“日书”）","no":"58","glyph":"·小毛軍旅逆者扁將死爲嗇夫者廢徙者枝子死取婦者不利產而死婦出六年而入","reading":"·小耗：軍旅逆者，偏將死；爲嗇夫者，廢；徙者，枝（支）子死；取婦者，不利，產而死，婦出六年而入","modern":"小耗之日：军旅不顺，偏将死；任啬夫者被免职；迁徙者支子死；娶妇不吉，难产而死，妇人六年之内被休弃。","note":"“毛”读“耗”。小耗为太岁系统中“虚耗之神”，见《协纪辨方书·义例一·小耗》。“出”指休弃。","source":"src_bsm8348"},{"id":"S13","theme":"cal","doc":"《阎昭》上篇","no":"7","glyph":"小毛帀不利起將死仕者大毛發徙者不死枳子死取婦者不利子生而死婦不【出】八年之【中】","reading":"小耗：師，不利，起，將死；仕者，大耗，廢；徙者，不死，枝子死；取婦者，不利，子生而死，婦不出，八年之中","modern":"小耗之日：出兵不利，兴师则将死；出仕者逢大耗，被免职；迁徙者本人不死而支子死；娶妇不吉，孩子出生后即死，妇人不被休弃，应在八年之内。","note":"此条与前条（简58）文句互见，属同一篇的不同抄本系统，可作异文比勘。","source":"[src_bsm8348,src_bsm8353]"},{"id":"S14","theme":"cal","doc":"《阎昭》上篇","no":"44、96","glyph":"病己憂日□有閒□□／病之憂日乃有閒","reading":"病之憂日乃有閒","modern":"（占问）疾病：忧患之日就会有所缓解。","note":"简44字迹仅存半侧，据简96校补为“病之忧日乃有閒”，“己”当是“之”。","source":"src_bsm8353"},{"id":"S01","theme":"food","doc":"《食方》（整理者初称“美食方”）","no":"28","glyph":"廿四·爲鵠鬻方先刺殺以湯煮去其毛以煨=之令毋以湯洎□","reading":"廿四·爲鵠鬻方：先刺殺，以湯煮，去其毛，以煨煨之，令毋淋，以湯洎□","modern":"第24条 烹制天鹅“鬻”的方法：先刺杀天鹅，用热水烫煮、褪去羽毛，再用文火反复煨烤，使肉汁不致流失，然后用热汤……","note":"整理本释“鬻”；高一致据字形改释为从弓、古声之字，读作“餬（糊）”，指以少量米麦熬成的稠糊。两说并存。","source":"src_bsm8366"},{"id":"S02","theme":"food","doc":"《食方》","no":"46","glyph":"〼□入穤米半升肉醬？橿鵠復中乃釀之㵒和以美酒鹽棗嘗其味美肉孰緤","reading":"〼□入糯米半升、肉醬滓、薑，鵠腹中，乃釀之，沸，和以美酒、鹽、棗，嘗其味美，肉熟，緤","modern":"把半升糯米、肉酱渣与姜填入天鹅腹内，再加汤酿煮；汤沸后调入美酒、盐和枣，尝其味道调和适口；肉熟后收束。","note":"“穤”即糯，“橿”读“薑（姜）”，“㵒”读“沸”，“孰”读“熟”。“釀”与《礼记·内则》“釀之蓼”、《齐民要术》“釀炙白鱼法”一脉相承。","source":"src_bsm8366"},{"id":"S03","theme":"food","doc":"《食方》","no":"260","glyph":"〼四爲鹿瀹方取鹿胃以水苦洒之清復以酒水□","reading":"〼四·爲鹿瀹方：取鹿胃，以水苦洒之，清，復以酒水□","modern":"第□四（或“四十四”）条 焯煮鹿胃的方法：取鹿胃，用带苦味的水反复浇洗至洁净，再用酒和水……","note":"“瀹”谓沸汤中稍煮即出，近今之焯、汆。“苦洒之”之“苦”疑指苦味水汁，用以去腥，待考。","source":"src_bsm8366"},{"id":"S04","theme":"food","doc":"《食方》","no":"271","glyph":"〼爲菁韰方菁十三斤□","reading":"〼爲菁韲方：菁十三斤□","modern":"制作菁齑（细切拌和之菜）的方法：用芜菁十三斤……","note":"“菁”即芜菁（蔓菁）；“韲”同“齏”，郑玄注“凡醯醬所和，細切爲齏”。","source":"src_bsm8366"},{"id":"S05","theme":"food","doc":"《食方》","no":"264","glyph":"〼十爲牛臇方取牛肩掌肉產材之以肉醬□□〼","reading":"〼十·爲牛臇方：取牛肩掌肉，產材之，以肉醬□□〼","modern":"第□十条 烹牛“臇”（少汁肉羹）的方法：取牛肩、牛掌部位的肉，切割整理，配以肉酱……","note":"“臇”谓少汁之羹，《楚辞·招魂》王逸注“臇，小臛也”。“產材之”字义未安，高一致疑与切割有关。","source":"src_bsm8366"},{"id":"S06","theme":"food","doc":"《食方》","no":"193","glyph":"卌八爲瀹雡方先〼","reading":"卌八·爲瀹雡方：先〼","modern":"第48条 焯煮“雡”（嫩鸡或雏鸟）的方法：先……","note":"“雡”《说文》谓“鸟大雏”，一说小鸡，皆指禽之稚嫩者。","source":"src_bsm8366"}],"sources":[{"id":"src_ncha","short":"国家文物局《沅陵虎溪山一号汉墓发掘记》","full":"国家文物局网站，2021-03-23","url":"http://www.ncha.gov.cn/art/2021/3/23/art_2465_166623.html","note":"墓葬结构、随葬器物、竹简出土位置"},{"id":"src_whu","short":"武汉大学历史学院《“湖南沅陵虎溪山汉简的出土与整理”学术沙龙》","full":"武汉大学历史学院，2020-10-23（杨先云报告）","url":"https://history.whu.edu.cn/info/1051/2382.htm","note":"简牍总数、篇目、简长编绳、整理分组"},{"id":"src_thepaper","short":"澎湃新闻《中国考古百年｜20年多前的虎溪山一号汉墓发掘往事》","full":"澎湃新闻，2021-03-08","url":"https://m.thepaper.cn/newsDetail_forward_11608796","note":"《计簿》《阎昭》性质与内容"},{"id":"src_voc","short":"华声在线《睡了2161年的沅陵侯重见天日》","full":"华声在线，2009-08-02","url":"http://hunan.voc.com.cn/article/200908/200908020841133088001.html","note":"吴阳世系与封卒年、印章"},{"id":"src_xinhua","short":"新华社《听文物讲故事·简牍｜封埋千年的西汉“顶奢”食谱长什么样》","full":"新华网，2024-04-18","url":"https://www.news.cn/shuhua/20240418/7277a7d2338b453d81340fe6e29a99e7/c.html","note":"《食方》规模、食材、烹制细节"},{"id":"src_gmw","short":"《翻开两千年前精致食谱》","full":"光明网，2024-04-23","url":"https://reader.gmw.cn/2024-04/23/content_37279819.htm","note":"《食方》300余枚、约2000字"},{"id":"src_bsm8366","short":"高一致《虎溪山汉简〈食方〉拾遗六则》","full":"武汉大学简帛研究中心“简帛网”，2021-03-12","url":"http://m.bsm.org.cn/?hanjian/8366.html","note":"《食方》释文与字词考释（简28、46、97、193、260、264、271等）"},{"id":"src_bsm8353","short":"《虎溪山汉简释文校释》","full":"简帛网，2021-03-03","url":"https://m.bsm.org.cn/?hanjian/8353.html","note":"《阎昭》上篇释文校补（简44、96）"},{"id":"src_bsm8348","short":"《虎溪山汉简〈天一〉篇考论》","full":"简帛网，2021-02-25","url":"http://m.bsm.org.cn/?hanjian/8348.html","note":"《阎氏五胜》小耗条文与异文比勘（简7、21、58）"},{"id":"src_wei","short":"魏斌《汉晋上计簿的文书形态》","full":"“中国简帛学国际论坛”论文（芝加哥大学Creel Center）","url":"http://cccp.uchicago.edu/ChicagoWuhan2014/CWC2014/%E9%AD%8F%E6%96%8C_%E6%B1%89%E6%99%8B%E4%B8%8A%E8%AE%A1%E7%B0%BF%E7%9A%84%E6%96%87%E4%B9%A6%E5%BD%A2%E6%80%81-10%E6%9C%8810%E6%97%A5%E4%BF%AE%E8%AE%A2.pdf","note":"《计簿》性质讨论、简报所刊五支简释文"},{"id":"src_ruc","short":"韩树峰《汉晋时期的黄簿与黄籍》","full":"中国人民大学历史系","url":"http://history.ruc.edu.cn/kxyj/kycg/xslw/6cfb3a77206749f8a112f4635c80f58f.htm","note":"“黄簿”名称为整理者所加、性质为上计簿"},{"id":"src_sohu","short":"《屈曲流美的虎溪山西汉简》","full":"搜狐，2018-08-06","url":"https://www.sohu.com/a/245457417_534785","note":"三类简的枚数与形制数据"},{"id":"src_ah","short":"《阜阳双谷堆考古揭秘》","full":"中安在线，2026-12-01","url":"http://api.app.anhuinews.com/pc/content/9846578.html","note":"双古堆墓葬形制、汝阴侯世系与纪年铭文"},{"id":"src_163","short":"《阜阳“文献之邦”，因它而名！》","full":"网易，2026-12-03","url":"https://www.163.com/dy/article/LD8SK7MM0514DTS9.html","note":"阜阳汉简各篇目残片数与字数统计"},{"id":"src_thepaper_fy","short":"《听，阜阳汉简的故事》","full":"澎湃新闻，2019-07-29","url":"https://m.thepaper.cn/newsDetail_forward_4037358","note":"阜阳汉简20余种篇目清单"},{"id":"src_cuhk","short":"《漢代「第五家《詩》」說獻疑》","full":"香港中文大学《中国文化研究所学报》第63期","url":"https://www.cuhk.edu.hk/ics/journal/articles/v63p001.pdf","note":"双古堆M1墓主夏侯灶卒于文帝十五年（前165）"},{"id":"src_hnkgs","short":"湖南省文物考古研究院《马王堆汉墓简牍》","full":"湖南省文物考古研究院网站","url":"https://hnkgs.com/front/toReadNews.do?id=59","note":"马王堆一、三号墓简牍数量与内容"},{"id":"src_wanfang","short":"刘玉环《长沙马王堆一号、三号汉墓遣策文字补释》","full":"《宁夏大学学报》2016年第2期","url":"https://d.wanfangdata.com.cn/periodical/nxdxxb-rwshkxb201602003","note":"一号墓312枚遣策、三号墓610枚"},{"id":"src_nopss","short":"吴洋《大雅重光》","full":"全国哲学社会科学工作办公室，2021-12-20","url":"http://www.nopss.gov.cn/BIG5/n1/2021/1220/c219544-32312092.html","note":"阜阳《诗经》170枚残简与年代下限"},{"id":"src_book2020","short":"湖南省文物考古研究所《沅陵虎溪山一号汉墓》","full":"文物出版社，2020年","url":"（专著，无在线地址）","note":"《食方》《阎昭》《计簿》图版与释文的整理底本"},{"id":"src_shuowen","short":"《说文解字》及段玉裁注","full":"中华书局／上海古籍出版社点校本","url":"（典籍，无在线地址）","note":"字词训释（鬻、臇、瀹、韲、耗等）"}],"narratives":{"audiences":[{"id":"teen","label":"中学生版","preset":"读者为12—15岁中学生，非专业读者；要求短句、具体画面、必要的名词解释，不用简号与学术限定语"},{"id":"scholar","label":"研究者版","preset":"读者为简牍学、秦汉史研究者；要求标注简号、尺寸、整理者与异说，保留学术限定语，不加通俗比喻"},{"id":"visitor","label":"文旅游客版","preset":"读者为到沅陵旅游的普通游客；要求第二人称、场景感、可感知的细节，结尾给出与当下生活的连接"}],"scrolls":[{"id":"j1","no":"卷一","title":"封土之下","theme":"site","kicker":"1999 · 湖南沅陵 · 虎溪山一号汉墓","quote":"椁室盖板、壁板以及棺的盖板、壁板、底板均有漆书文字，准确记载了各个壁板的部位名称。","quoteFrom":"《沅陵虎溪山一号汉墓发掘记》，国家文物局网站","lead":"1999年夏，沅水左岸的一次抢救性发掘，让一座未被盗扰的列侯墓与一千三百余枚竹简重见天日。墓主的名字，靠一枚墨玉印章确认：吴阳。","facts":[{"k":"位置","v":"湖南省沅陵县城关镇西，沅水左岸，沅水与酉水交汇处","s":"src_whu"},{"k":"发掘","v":"1999年6—9月，湖南省文物考古研究所主持抢救性考古发掘","s":"src_whu"},{"k":"墓主","v":"吴阳，长沙王吴臣之子；高后元年（前187）受封第一代沅陵侯，文帝后元二年（前162）卒，在位25年","s":"src_voc"},{"k":"墓形","v":"长方形竖穴土坑墓，带斜坡墓道；一椁一棺，椁室内设四个边箱与棺房，外藏椁置木俑","s":"src_ncha"},{"k":"随葬","v":"陶器、漆木器、铜器、玉器、滑石器、丝织品、竹简等1500余件（套）","s":"src_thepaper"},{"k":"简牍","v":"出于头箱与北边箱；简报记残段1336枚，整理者记1346枚（含残断与空白简），有字简1290枚","s":"src_whu"},{"k":"意义","v":"湖南继长沙马王堆汉墓之后第二座未被盗掘的王侯墓","s":"src_thepaper"}],"narr":[{"aud":"teen","text":"先想象一个现场：1999年夏天，湖南沅陵的工地下面，考古队员一层层掀开巨大的木板——每一层九块，每块都重到要用吊车。木板下面是两千多年前一位诸侯的墓室。\n墓主人的身份，靠一枚小小的黑色玉印确认，上面刻着两个字：吴阳。史书里恰好记得他——长沙王吴臣的儿子，吕后执政的第一年受封“沅陵侯”，在位二十五年。\n真正让学者兴奋的，是头箱和北边箱里的一千三百多枚竹简。它们不是摆设，是这位侯爷家的“文件夹”：一本统计人口的账，一本挑日子办事的历书，还有一本记录怎么做菜的食谱。接下来三卷，我们就把这三个文件夹一个个打开。"},{"aud":"scholar","text":"虎溪山M1为长方形竖穴土坑墓，带斜坡墓道，一椁一棺，椁室内设四个边箱与棺房，外藏椁分列墓室东部南北两侧，内放木俑；椁室盖板、壁板及棺之盖、壁、底板均有漆书，记各壁板部位名称。\n墓主吴阳，长沙王吴臣之子，高后元年受封，文帝后元二年卒。\n竹简出于头箱与北边箱。数量记载已有分歧：发掘简报记残段1336枚，整理者记1346枚（含残断与空白简），其中有字简1290枚，称引时须标注所据。整理者据内容分为《计簿》《阎昭》《食方》三类，《阎昭》又分上下篇。此三分恰对应侯国的三种知识：簿籍之治、数术之择、饮食之养。"},{"aud":"visitor","text":"站在沅水边往西看，那片不起眼的土坡就是虎溪山。两千一百多年前，一位叫吴阳的列侯长眠在这里——他是长沙王吴臣的儿子，吕后元年受封沅陵侯，在这片山水间做了二十五年侯。\n1999年，沅陵修宿舍楼时发现了他。这是湖南继马王堆之后第二座没有被盗过的王侯墓。您脚下的土里，藏着一千三百多枚竹简：侯国的账本、择日的历书，还有侯府的菜谱。\n今天，它们被一页一页打开。您马上要看到的，是一位列侯留下的三只“文件夹”。"}],"styleNote":"同一组事实，三种写法：中学生版以“文件夹”作整体比喻，把三类简牍压成可记的三个词，句短、无简号；研究者版保留简号分歧与“称引时须标注所据”的限定，术语密集而不作比喻；游客版用第二人称与“您脚下的土”建立空间关系，结尾以“三只文件夹”作悬念钩子。差异不在信息量，而在信息的选择与包装方式。","scene":[{"k":"椁室","v":"一椁一棺，四个边箱围合棺房；椁盖板三层，每层九块，单块逾1吨，需吊车启吊","s":"src_ncha"},{"k":"外藏椁","v":"分布于墓室东部南北两侧，内放木俑","s":"src_ncha"},{"k":"漆书","v":"椁室与棺的盖板、壁板、底板均漆书部位名称，可据以复原椁室结构","s":"src_ncha"},{"k":"简牍出土位置","v":"头箱、北边箱；出土时多已散乱、残断严重","s":"src_whu"},{"k":"印章","v":"内棺中部出土阴刻篆体墨玉印章，文“吴阳”，是判定墓主的关键证据","s":"src_voc"}],"slips":[]},{"id":"j2","no":"卷二","title":"一国之簿","theme":"gov","kicker":"《计簿》 · 241枚（段） · 整简长14厘米 · 两道编绳","quote":"廷到长安道函谷三千二百一十九里，其四百卅二里沅水。","quoteFrom":"《计簿》简99（释文据发掘简报，转引自魏斌《汉晋上计簿的文书形态》）","lead":"第一只文件夹是一本账。它记户数口数、田亩赋税、耕牛林木、兵甲船只，也记从侯廷到长安的水陆里程——一个侯国的家底，被压缩进一百二十支整简。","facts":[{"k":"规模","v":"241枚（段），其中整简120枚；简长14、宽0.7、厚0.1厘米，两道编绳","s":"src_whu"},{"k":"内容","v":"行政设置、吏员人数、户口人民、田亩赋税、大型牲畜（耕牛）、经济林木（梨、梅）、兵甲船只及其增减之数与原因，并及道路交通、亭聚、往来长安路线与水陆里程","s":"src_thepaper"},{"k":"定名","v":"“黄簿”之名系整理者所拟，非原简标题；学者主张其性质为沅陵侯国的上计簿","s":"src_ruc"},{"k":"性质之争","v":"文帝后元二年前后王国、侯国行政自主性较强，是否行郡县式年度上计尚有疑问，理解为呈送沅陵侯的年度统计文书更稳妥","s":"src_wei"},{"k":"比较用语","v":"简文以“如前”“多前”与上一年度比较，如“复算百七十，多前四，以产子故”","s":"src_wei"}],"narr":[{"aud":"teen","text":"打开第一只文件夹，是一本账。\n账记得很细：一个叫“泣聚”的地方有134户、521人；爵位是“不更”的有59人，其中2人因为年老免役、1人减役、13人残疾；可以少交人头税的有170个，比去年多4个，原因是生了孩子。\n还有一条像导航记录：从沅陵侯的官署到首都长安，走函谷关，一共3219里，其中432里要坐船走沅水。\n两千年前的地方官，每年都要把这些数字报上去，叫“上计”。简上的“如前”“多前”，就是“和去年一样”“比去年多”。今天公司的报表，也是同一个道理。"},{"aud":"scholar","text":"《计簿》241枚（段），整简120枚，简长14、宽0.7、厚0.1厘米，两道编绳，出土时已散乱残破。内容涵盖行政设置、吏员人数、户口人民、田亩赋税、大型牲畜（耕牛）、经济林木（梨、梅）、兵甲船只及其增减之数与原因，并及道路交通、亭聚与往来长安的路线、水陆里程。\n整理者名之为“黄簿”，韩树峰已辨其非原简标题；魏斌进一步指出，吴阳卒于文帝后元二年，此时王国、侯国具有相当行政自主性，是否执行郡县体制下的年度上计仍有疑问，理解为呈送沅陵侯的年度统计文书更为妥当。简报所刊五简中，“复算百七十，多前四，以产子故”可与“如前”“多前”的年度比较用语互证；简99所记侯廷至长安3219里、其中432里为沅水水路，是复原汉初武陵—关中交通的稀有数据。"},{"aud":"visitor","text":"如果请您给一个两千年前的小国做一次“人口普查”，您会记什么？\n沅陵侯国记的是：多少户、多少口，多少田、交多少租，多少头耕牛，多少棵梨树梅树，多少兵甲船只；连“从侯府到长安要坐几天船”都写得清清楚楚。一串数字里，是一个小国的家底。\n最动人的是这一句：可以免交人头税的人有170个，比去年多4个——因为生了孩子。\n账本也会记录喜悦。这就是《计簿》留在竹片上的温度。"}],"styleNote":"游客版把统计项改写成“您会记什么”的提问，用“家底”“温度”把人从数字带向情感；中学生版保留具体数字但用“导航记录”“公司的报表”作类比；研究者版则把两处数字（1336/1346）与“性质之争”并置，用“仍有疑问”“更为妥当”控制结论强度。可见受众预设首先改变的是“敢不敢下判断”，其次才是词汇。","scene":[{"k":"出土位置","v":"头箱、北边箱；出土时散乱残破，需据文例与简背刻划线编联","s":"src_whu"},{"k":"形制","v":"整简长14厘米、宽0.7厘米、厚0.1厘米，两道编绳，简两端齐平——短简，便于持握核对","s":"src_sohu"},{"k":"同批简牍","v":"与《阎昭》《食方》同出，三类简长度差异明显（14／27／46厘米），形制即分类标记","s":"src_whu"}],"slips":["S07","S08","S09","S10","S11"]},{"id":"j3","no":"卷三","title":"择日与刑德","theme":"cal","kicker":"《阎昭》 · 802枚 · 上篇163枚 / 下篇639枚 · 简长27厘米 · 三道编绳","quote":"小耗：军旅逆者，偏将死；为啬夫者，废；徙者，枝子死；取妇者，不利，产而死，妇出六年而入。","quoteFrom":"《阎昭》上篇简58（释文据《虎溪山汉简〈天一〉篇考论》）","lead":"第二只文件夹是一部择日之书。它把一年里的日子分派给各路神煞，再告诉基层吏民：哪一天不宜出兵、迁徙、出仕、娶妇。","facts":[{"k":"规模","v":"《阎昭》共802枚；上篇163枚，下篇639枚；简长27厘米，三道编绳，简端齐平","s":"src_whu"},{"k":"篇目","v":"上篇含《阎氏五胜》《阎氏五生》，下篇以《阎氏乘日》为主","s":"src_whu"},{"k":"得名","v":"“阎昭”疑即《汉书·艺文志》所记“猛子闾昭”之“闾昭”","s":"src_thepaper"},{"k":"史料价值","v":"下篇征引陈胜、项籍、章邯、臧荼等历史人物与事件，可补史、可考数术","s":"src_thepaper"},{"k":"书写","v":"书写或工整或行草，部分简背有刻划线；出土时为唯一保持原有编联顺序的十数枚简即属此篇","s":"src_whu"}],"narr":[{"aud":"teen","text":"第二只文件夹，是一本“挑日子”的手册。\n汉朝人做大事前要看日子：出兵、搬家、当官、娶媳妇。这本叫《阎昭》的书里有个凶神叫“小耗”——“耗”就是损耗。书上说：小耗这一天，出兵不顺，副将会死；当管事的小吏会被撤职；搬家的话，家里的次子会死；娶媳妇更不吉，会难产而死。\n听着吓人，用法却很像今天的黄历：告诉你哪天不宜做什么，让心里有个底。这类书在古代有个名字，叫“日书”。\n它还会提到陈胜、项籍这些真实人物，所以历史学家也很看重它。"},{"aud":"scholar","text":"《阎昭》802枚，上篇163枚，下篇639枚，简长27厘米，三道编绳，简端齐平，书写或工整或行草，部分简背有刻划线。上篇含《阎氏五胜》《阎氏五生》等阴阳数术日书类篇章；下篇以《阎氏乘日》为主，征引陈胜、项籍、章邯、臧荼等人物与事件。篇名“阎昭”疑即《汉书·艺文志》“猛子闾昭”之“闾昭”。\n简58“小耗”条与简7互见，可作异文比勘。“毛”读“耗”，《协纪辨方书·义例一·小耗》释为“岁中虚耗之神”，与简文“军旅、仕宦、迁徙、嫁娶”四类事类相应。择日之学的社会史意义在于：它把国家层面的时日禁忌，下沉为基层吏民可开卷即得的行为指南。"},{"aud":"visitor","text":"您出门看天气预报，汉朝人出门看“日书”。\n虎溪山出土的《阎昭》就是一部这样的书。它把一年里的日子分给各路神煞，再告诉你这一天适合做什么、不适合做什么。比如“小耗”日——耗，是消耗、亏损的意思——不宜出兵，不宜搬家，不宜娶亲。\n有意思的是，它连“当官的人这天会被免职”都写了。可见两千年前的沅陵，普通人的日子也是被这些条文安排着的。\n今天我们看它，看的不只是禁忌，更是一套让生活可预期的秩序感。"}],"styleNote":"三个版本对“小耗”的处理最能说明问题：研究者版把它放回《协纪辨方书》的神煞系统，说明“与简文四类事类相应”；中学生版直接翻译后果，用“听着吓人”承认情绪再解释功能；游客版从“天气预报”切入，把禁忌转写为“秩序感”。LLM 在默认状态下倾向于把不确定处写成确定句，研究者版因此显式保留“疑即”“可作异文比勘”等限定语。","scene":[{"k":"出土位置","v":"北边箱；是三类简中唯一有十余枚保持原有编联顺序者，对复原编册方式意义重大","s":"src_whu"},{"k":"形制","v":"简长27厘米、宽0.8厘米，三道编绳，简端齐平","s":"src_sohu"},{"k":"书写状态","v":"或工整或行草，部分简背有刻划线，提示抄手与使用痕迹","s":"src_whu"}],"slips":["S12","S13","S14"]},{"id":"j4","no":"卷四","title":"侯府食单","theme":"food","kicker":"《食方》 · 残简300余枚 · 约2000字 · 复原整简长46厘米 · 三道编绳","quote":"入糯米半升、肉酱滓、姜，鹅腹中，乃酿之，沸，和以美酒、盐、枣，尝其味美，肉熟。","quoteFrom":"《食方》简46（释文据高一致《虎溪山汉简〈食方〉拾遗六则》）","lead":"第三只文件夹最讨人喜欢：一本菜谱。155条肴馔，从天鹅到鹿胃，从蒸饭到齑菜，把“食不厌精、脍不厌细”写成了可执行的步骤。","facts":[{"k":"规模","v":"残简300余枚、约2000字；复原整简长46、宽0.8、厚0.1厘米，三道编绳（距简端1.6厘米、绳间距21—22厘米）","s":"src_whu"},{"k":"条数","v":"从现存内容看，多达155条","s":"src_sohu"},{"k":"食材","v":"既有谷物，也有马、牛、羊、鹿、鸡等动物性食材，调味有盐、醋、酒、肉酱汁","s":"src_xinhua"},{"k":"工艺","v":"从宰杀、处理食材到调味、摆盘皆有讲究；常见“去其毛”“以水洒之”“斟去其沫”“去其皮肠”等卫生要求","s":"src_xinhua"},{"k":"蒸饭","v":"淘洗至水清、沥干静置，先蒸底层再翻转，出甑置盎中或素巾上，扇去蒸汽，添水后正反各再蒸一次","s":"src_xinhua"}],"narr":[{"aud":"teen","text":"第三只文件夹最好玩：一本菜谱。\n它记了155道菜，食材从谷物到马、牛、羊、鹿、鸡，调味用盐、醋、酒和肉酱。有一道“天鹅糊”：先把天鹅刺杀，用热水烫、拔毛，再放文火上反复煨，别让汁水流掉；另一道把半升糯米、肉酱渣和姜塞进天鹅肚子里煮，汤开了加美酒、盐、枣，尝一口味道正好了才收汁。\n连蒸饭都讲究：米要淘到水清，沥干放一会儿，先蒸下面、再翻过来蒸，蒸好放盎里，扇掉热气，添水再正反各蒸一次。\n两千年前的贵族，吃饭比我们想的讲究得多。"},{"aud":"scholar","text":"《食方》残简300余枚、约两千字，复原整简长46、宽0.8、厚0.1厘米，三道编绳（距简端1.6厘米，绳间距21—22厘米），现存内容多达155条，整理者初称“美食方”。烹饪动词可归为鬻（餬／糊）、臇、瀹、釀、韲、蒸数类：臇为少汁之羹，瀹为沸汤中稍煮即出（近焯、汆），釀为填料入腹再煮，韲为细切后以醋酱拌和。\n“釀”可注意其谱系：简46、97以糯米、肉酱滓、姜填入鵠、鴈腹中酿煮，与《礼记·内则》“釀之蓼”、《齐民要术》“釀炙白鱼法”一脉相承，适可补文献缺环。字词考释尚有分歧：整理本释“鬻”，高一致据字形读“餬（糊）”；“臇”之作“膲”涉抄手混用，均待进一步整理。"},{"aud":"visitor","text":"两千年前的沅陵侯，请客吃什么？\n虎溪山出土的《食方》给了答案：天鹅、牛、羊、鹿、鸡、鱼，配盐、醋、酒和肉酱。做法有糊、羹、焯、酿、齑，光“糊”就有天鹅糊、肥牛糊、鱼糊。\n最讲究的是蒸饭：淘到水清，沥干，先蒸下面再翻过来蒸，出甑后放盎里，扇去热气，添水再正反各蒸一遍。《食方》里还常见“去其毛”“以水洒之”“斟去其沫”，讲究的是干净。\n如果您今天在沅陵吃饭，不妨想一想：这套“食不厌精”的讲究，也许就埋在这片土里。"}],"styleNote":"菜谱类内容最容易写“香”：中学生版保留步骤动词（烫、拔、煨、塞、煮），几乎不形容味道；游客版以“请客吃什么”发问，把器物与动作转成场景，用“如果您今天在沅陵吃饭”收束；研究者版则把动词系统化，用《礼记》《齐民要术》建立谱系，并显式标注整理本与改释的分歧。三者对“感官细节”的取舍，正是受众预设最直接的体现。","scene":[{"k":"出土位置","v":"北边箱；因残朽严重，出土时已无整简，现存残简约300段，整理后据文例复原简长","s":"src_whu"},{"k":"形制","v":"复原整简长46、宽0.8、厚0.1厘米，三道编绳，编绳距简端或简尾1.6厘米，绳间距21—22厘米；少量简背有刻划线","s":"src_whu"},{"k":"同墓佐证","v":"墓中出土桃、梅、梨等水果果核，与《计簿》所记经济林木、漆器中的耳杯、盘、勺可相互印证饮食生活","s":"src_ncha"}],"slips":["S01","S02","S03","S05","S06","S04"]},{"id":"j5","no":"卷五","title":"沉默的部分","theme":"occ","kicker":"阜阳双古堆一号汉墓 · 汝阴侯夏侯灶 · 二十余种文献","quote":"虎溪山、双古堆均未出成篇律令——这一“沉默”，与睡虎地、张家山形成鲜明对照。","quoteFrom":"本项目据两墓出土文献目录所作的归纳，见下方说明","lead":"第四组材料来自安徽阜阳：第二代汝阴侯夏侯灶的墓中出土二十余种古书。但要找一部完整的法律，两座侯墓都让人失望——而这份“失望”本身，是最有价值的发现。","facts":[{"k":"墓葬","v":"阜阳双古堆M1、M2为带高大封土、斜坡墓道的“甲”字形竖穴土坑木椁墓，相距17.7米；1977年发掘","s":"src_ah"},{"k":"墓主","v":"M1墓主为第二代汝阴侯夏侯灶，夏侯婴之子，文帝前元十五年（前165）卒；漆器、封泥铭文有“女（汝）阴”“女阴侯（库）”及“元年”“十一年”等纪年","s":"src_ah"},{"k":"文献","v":"整理出《诗经》《周易》《苍颉篇》《年表》《大事记》《万物》《作务员程》《算经》《行气》《相狗经》《刑德》《日书》《楚辞》《春秋事语》《儒家者言》《庄子·杂篇》《荀子》《国语》《汉初闰朔表》等20余种","s":"src_thepaper_fy"},{"k":"规模举例","v":"《诗经》残简170余片；《周易》752片、3119字；《苍颉篇》125片、541字；《万物》133片，载药110余种、疾病40余种","s":"src_163"},{"k":"数据缺口","v":"两墓均未见成篇律令；侯国的“治”主要著录于簿籍与数术，与睡虎地秦简、张家山汉简的律令行政形成对照","s":"src_whu"}],"narr":[{"aud":"teen","text":"最后一组材料，有点特别：它不完整。\n安徽阜阳的双古堆，墓主是第二代汝阴侯夏侯灶，死于公元前165年。墓里出土了二十多种古书：有《诗经》，有《周易》，有识字课本《苍颉篇》，还有一本叫《万物》的方技书，记了110多种药、40多种病。\n可我们翻遍这两座侯墓，找不到一部完整的法律。为什么？因为列侯不是县令：他管得更像一个“家”——账本、历书、菜谱、药方，才是他每天要处理的事。\n历史学家最怕“没有”，但“没有”本身也是证据：它告诉我们，什么人手里握着什么知识。"},{"aud":"scholar","text":"阜阳双古堆M1墓主为第二代汝阴侯夏侯灶，卒于文帝十五年（前165），1977年发掘；M1、M2为带高大封土与斜坡墓道的“甲”字形竖穴土坑木椁墓，相距17.7米，漆器与封泥铭文“女阴侯（库）”等为断代与定名提供依据。\n所出简牍二十余种，含《诗经》（170余片）、《周易》（752片、3119字）、《苍颉篇》（125片、541字）、《万物》（133片，载药110余种、疾病40余种）及《刑德》《日书》《相狗经》《行气》《汉初闰朔表》等。\n可提出的方法论问题是：虎溪山与双古堆均未出成篇律令，与睡虎地秦简、张家山汉简形成对照。这一“沉默”提示列侯一级的知识配置偏重簿籍、数术、方技，而非律令行政；该判断须待更多侯国墓葬材料检验，本页面将其列为待验证假设而非结论。"},{"aud":"visitor","text":"安徽阜阳有座双古堆，墓主是第二代汝阴侯夏侯灶。他死于公元前165年，墓里出土二十多种古书——有《诗经》，有《周易》，还有一本记了110多种药的《万物》。\n可您会发现，这些侯爷的墓里，偏偏没有一部完整的法律。这不是巧合：侯爷管的更像一个大家族，账本、日子、吃喝、药方，才是他每天要处理的事。\n下次您听到“汉承秦制”，可以想一想：制度写在竹简上，生活也写在竹简上。只是它们常常不在同一座墓里。"}],"styleNote":"这一段的任务是把“没有材料”讲成结论。研究者版用“可提出的方法论问题”“待验证假设”把缺口转成研究议程；中学生版用“最怕没有，但没有本身也是证据”给出可迁移的思维方法；游客版用“偏偏没有”制造反差，再落到“制度与生活不在同一座墓里”的收束。三者的共同底线是：不把假设说成定论。","scene":[{"k":"墓葬形制","v":"两座“甲”字形竖穴土坑木椁墓，带高大封土与斜坡墓道，封土清理后露出相距17.7米的东、西两个墓口","s":"src_ah"},{"k":"随葬与简牍","v":"M1出土大批竹简、木牍，另有目前所见最早的式盘之一；简牍残损严重，需长期缀合整理","s":"src_ah"},{"k":"侯国都邑","v":"汝阴侯国都邑“汝阴城”在今阜阳老北城，与墓地相近，便于理解“就地取材”的丧葬安排","s":"src_ah"}],"slips":[]}],"gapTable":[{"doc":"《诗经》","scale":"残简170余片","use":"现存最早的《诗经》抄本之一，字句多与《毛诗》异","s":"src_nopss"},{"doc":"《周易》","scale":"752片、3119字","use":"含今本40余卦，经文1110字、卜辞2009字","s":"src_163"},{"doc":"《苍颉篇》","scale":"125片、541字","use":"含李斯《苍颉》、赵高《爰历》、胡毋敬《博学》三篇","s":"src_163"},{"doc":"《万物》","scale":"133片","use":"载药110余种、疾病40余种，属方技类","s":"src_163"},{"doc":"《刑德》《日书》","scale":"—","use":"阴阳刑德与择日类，与虎溪山《阎昭》同类可比","s":"src_thepaper_fy"},{"doc":"《相狗经》《行气》","scale":"—","use":"相畜与导引，属实用方技","s":"src_thepaper_fy"},{"doc":"《汉初闰朔表》","scale":"—","use":"历法类，可与《阎昭》择日系统对照","s":"src_thepaper_fy"},{"doc":"成篇律令","scale":"未见","use":"数据缺口：两座侯墓均未出成篇律令","s":"src_whu"}],"method":{"scope":["收录范围：西汉早期（约高后—文帝时期）列侯或侯国相关墓葬出土的简牍材料，以沅陵虎溪山M1（沅陵侯吴阳）为主轴，阜阳双古堆M1（汝阴侯夏侯灶）为对照，长沙马王堆M1、M3（轪侯家族）为参照。","释文依据：以《沅陵虎溪山一号汉墓》（文物出版社，2020）为整理底本，参校武汉大学简帛研究中心“简帛网”所刊校释与考释文章；凡一字有异说者，并列两说，不取一说为定论。","事实标注：页面与报告中的每一条数据、每一句释文，均附来源编号，可在“来源”页查到原始链接或书刊信息。","不做的事：不做新的字词考释，不做图版摹本复原，不对残简作无据缀合；凡“待考”“疑”之处保留原样。"],"aigc":["生成方式：以“事实清单 + 受众预设”为提示词的两段式输入。第一段固定提供经核实的事实条目（含来源编号），要求模型不得引入清单之外的信息；第二段只替换受众预设。","受众预设：中学生版（12—15岁，非专业读者，短句、具体画面、名词解释）；研究者版（简牍学与秦汉史研究者，标简号、尺寸、整理者与异说，保留限定语）；文旅游客版（到沅陵旅游的普通游客，第二人称、场景感、生活连接）。","对比方法：对三版文本自动统计字数、句数、平均句长、术语命中数、第二人称出现次数，指标由页面脚本实时计算（scripts 见 src/app.js 中 metrics 函数），不使用人工估计值。","人工干预：生成后逐条比对事实清单，删除无来源的形容词与数字，恢复被模型写死的“疑”“待考”限定语。"],"limits":["《食方》残损严重，多数条文的后续步骤不可知，本页的“今译”只译出可辨部分，未作补写。","《计簿》五简释文取自发掘简报的转引，未见完整图版，个别字（如“脘”“罢？”）的释读仍有讨论空间。","阜阳双古堆《万物》《刑德》等篇的释文未逐条著录，本页只呈现篇目与规模，属已知的数据缺口。","“侯国墓葬未见成篇律令”是基于两座墓葬的归纳，样本有限，只能作为待验证假设。"]}},"terms":{"terms":["计簿","黄簿","上计","简","枚","释文","整理者","墓主","编绳","简号","异文","侯国","列侯","沅陵侯","汝阴侯","轪侯","吏员","户口","田亩赋税","复算","不更","罢癃","免老","睆老","亭","聚","邮驿","里程","阎昭","阎氏五胜","小耗","大耗","天一","择日","五行","数术","日书","刑德","食方","鬻","餬","臇","瀹","釀","韲","齏","鼎","甑","盎","火候","食材","调味","糯米","肉酱","万物","方技","双古堆","虎溪山","马王堆","沅水","函谷","长安","残简","缀合","图版","篇目"]}};
+</script>
+<script>
+/* ============================================================
+   侯国简牍 · 数字叙事与知识图谱
+   app.js —— 无框架、无依赖，原生 JS
+   模块：数据索引 / 卷轴叙事渲染 / 知识图谱（Canvas 力导向）/
+        释文对比 / 风格指标统计 / 检索 / 溯源表
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  /* ---------- 0. 数据索引 ---------- */
+  const E = DATA.entities;
+  const R = DATA.relations;
+  const S = DATA.slips;
+  const SR = DATA.sources;
+  const N = DATA.narratives;
+  const TERMS = DATA.terms.terms;
+
+  const eById = Object.create(null);
+  E.forEach(function (e) { eById[e.id] = e; });
+  const sById = Object.create(null);
+  S.forEach(function (s) { sById[s.id] = s; });
+  const srcById = Object.create(null);
+  SR.forEach(function (s) { srcById[s.id] = s; });
+
+  const THEME = {
+    site: { label: '封土之下', color: '#a98441' },
+    gov: { label: '侯国治理', color: '#9c2f22' },
+    cal: { label: '天文历法', color: '#3c5c54' },
+    food: { label: '饮食烹饪', color: '#b06a2c' },
+    occ: { label: '法律方术', color: '#5b4a7a' }
+  };
+
+  const ESC = function (t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+
+  /* 引用角标：来源编号 -> 可点击小标 */
+  function cite(ids) {
+    if (!ids) return '';
+    return String(ids).split(',').map(function (id) {
+      id = id.trim().replace(/^\[|\]$/g, '');
+      const s = srcById[id];
+      if (!s) return '';
+      return '<a class="cite" href="#sources" data-src="' + id + '" title="' + ESC(s.short) + '">' + id.replace('src_', '') + '</a>';
+    }).join('');
+  }
+
+  /* ---------- 1. 风格指标（与研究脚本 tools/metrics.py 使用同一算法） ---------- */
+  function metrics(text) {
+    const han = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+    const sents = text.split(/[。！？；\n]/).filter(function (s) { return s.replace(/\s/g, '').length > 1; }).length;
+    let hits = 0;
+    TERMS.forEach(function (t) {
+      const m = text.match(new RegExp(t, 'g'));
+      if (m) hits += m.length;
+    });
+    const second = (text.match(/[你您]/g) || []).length;
+    return {
+      han: han,
+      sents: sents,
+      avg: sents ? +(han / sents).toFixed(1) : 0,
+      density: han ? +(hits / han * 1000).toFixed(1) : 0,
+      second: second
+    };
+  }
+
+  /* ---------- 2. 卷首 ---------- */
+  const HERO_STRIPS = [
+    { no: '简99', t: '廷到長安道函谷三千二百一十九里其四百卅二里沅水' },
+    { no: '简58', t: '小耗軍旅逆者偏將死爲嗇夫者廢徙者枝子死' },
+    { no: '简46', t: '入糯米半升肉醬滓薑鵠腹中乃釀之沸和以美酒鹽棗' },
+    { no: '简101', t: '泣聚戶百卅四口五百廿一人' }
+  ];
+
+  function heroHTML() {
+    const strips = HERO_STRIPS.map(function (s, i) {
+      return '<div class="strip' + (i === 3 ? ' short' : '') + '"><span class="no">' + s.no + '</span>' + ESC(s.t.slice(0, 22)) + '</div>';
+    }).join('');
+    return '' +
+      '<div class="hero">' +
+      '<div class="seal"><span>沅</span><span>陵</span><span>侯</span><span>简</span></div>' +
+      '<div class="eyebrow">Digital Narrative · Knowledge Graph · 2026</div>' +
+      '<h1>一国之簿，<em>一侯之食</em><br>西汉早期侯国简牍的数字叙事</h1>' +
+      '<p class="sub">以沅陵虎溪山一号汉墓（第一代沅陵侯吴阳）为轴，以阜阳双古堆、长沙马王堆为参照，把《计簿》《阎昭》《食方》三类简牍拆成四张小型知识图谱，沿七个叙事节点逐卷展开。</p>' +
+      '<div class="meta">' +
+      '<span><b>3</b> 座列侯墓葬</span>' +
+      '<span><b>4</b> 张知识图谱子图</span>' +
+      '<span><b>' + S.length + '</b> 条简牍释文对比</span>' +
+      '<span><b>3</b> 套 AIGC 受众解说词</span>' +
+      '<span><b>' + SR.length + '</b> 条可追溯来源</span>' +
+      '</div>' +
+      '<div class="strip-row">' + strips + '</div>' +
+      '</div>';
+  }
+
+  /* ---------- 3. 卷 ---------- */
+  function factsHTML(facts) {
+    return '<div class="facts">' + facts.map(function (f) {
+      return '<div class="fact"><span class="k">' + ESC(f.k) + '</span><span class="v">' + ESC(f.v) + cite(f.s) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function tabsHTML(sc) {
+    const tabs = N.audiences.map(function (a, i) {
+      return '<button class="tab' + (i === 0 ? ' on' : '') + '" data-sc="' + sc.id + '" data-aud="' + a.id + '">' + ESC(a.label) + '</button>';
+    }).join('');
+    const first = N.audiences[0];
+    return '' +
+      '<div class="tabs">' + tabs + '</div>' +
+      '<div class="narr-box" data-narr="' + sc.id + '">' + paragraphs(sc, first.id) + '</div>' +
+      '<p class="preset">当前受众预设：' + ESC(first.preset) + '</p>' +
+      metricsHTML(sc);
+  }
+
+  function paragraphs(sc, aud) {
+    const item = sc.narr.filter(function (n) { return n.aud === aud; })[0];
+    if (!item) return '';
+    return item.text.split('\n').map(function (p) { return '<p>' + ESC(p) + '</p>'; }).join('');
+  }
+
+  function metricsHTML(sc) {
+    const rows = sc.narr.map(function (n) {
+      const m = metrics(n.text);
+      const aud = N.audiences.filter(function (a) { return a.id === n.aud; })[0];
+      return '<tr><td>' + ESC(aud.label) + '</td><td>' + m.han + '</td><td>' + m.sents +
+        '</td><td>' + m.avg + '</td><td>' + m.density +
+        '<span class="bar" style="width:' + Math.min(80, m.density * 2.2) + 'px"></span></td><td>' + m.second + '</td></tr>';
+    }).join('');
+    return '' +
+      '<div class="metrics"><table>' +
+      '<thead><tr><th>受众版本</th><th>汉字数</th><th>句数</th><th>平均句长</th><th>术语密度（‰）</th><th>第二人称</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>' +
+      '<p class="style-note"><b>风格差异：</b>' + ESC(sc.styleNote) + '</p>' +
+      '<p class="preset">指标由页面脚本实时统计：汉字数＝汉字字符数；句＝以“。！？；换行”切分；术语密度＝命中术语表（' + TERMS.length + ' 个简牍学与秦汉史术语）的次数 ÷ 汉字数 × 1000；第二人称＝“你/您”出现次数。</p>';
+  }
+
+  function slipsHTML(list, scId) {
+    if (!list.length) {
+      if (scId === 'j5') {
+        return '<div class="slip"><div class="slip-head"><span class="doc">本卷无释文对比</span><span>数据缺口</span></div>' +
+          '<div class="slip-note">阜阳双古堆《万物》《刑德》《日书》等篇的释文尚未逐条整理进本项目的可比对表，故本卷以篇目与规模表呈现。' +
+          '这不是遗漏，而是本项目刻意保留的边界：<b>没有可靠释文，就不做“原文—今译”的对照</b>。' +
+          '缺口本身就是结论的一部分，见本节末的清单。</div></div>';
+      }
+      return '<div class="slip"><div class="slip-head"><span class="doc">本卷为总起</span><span>释文对比见卷二至卷四</span></div>' +
+        '<div class="slip-note">卷一承担“为什么从这里开始”的说明：墓葬、墓主与三类简牍的出土关系。' +
+        '具体的“原文—释文—今译”对照，按三类简牍分置于卷二（治理）、卷三（数术）、卷四（饮食）。</div></div>';
+    }
+    return '<div class="slip-list">' + list.map(function (id) {
+      const s = sById[id];
+      if (!s) return '';
+      return '' +
+        '<div class="slip" id="slip-' + s.id + '">' +
+        '<div class="slip-head"><span class="doc">' + ESC(s.doc) + ' · ' + ESC(s.no) + '</span><span>' + ESC(s.id) + ' · ' +
+        ESC(s.theme === 'gov' ? '侯国治理' : s.theme === 'cal' ? '天文历法' : s.theme === 'food' ? '饮食烹饪' : '法律方术') + '</span></div>' +
+        '<div class="slip-body">' +
+        '<div class="col"><h5>原简摹录</h5><div class="glyph">' + ESC(s.glyph) + '</div></div>' +
+        '<div class="col"><h5>释文</h5>' + ESC(s.reading) + '</div>' +
+        '<div class="col"><h5>今译</h5><div class="modern">' + ESC(s.modern) + '</div></div>' +
+        '</div>' +
+        '<div class="slip-note"><b>按</b>　' + ESC(s.note) + cite(s.source) + '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  function sceneHTML(list) {
+    return '<div class="scene-grid">' + list.map(function (x) {
+      return '<div class="scene"><span class="k">' + ESC(x.k) + '</span>' + ESC(x.v) + cite(x.s) + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function kgHTML(theme, id, allChips) {
+    let chips;
+    if (allChips) {
+      chips = '<button class="chip' + (theme === 'all' ? ' on' : '') + '" data-kgt="all">全部四图</button>' +
+        Object.keys(THEME).filter(function (k) { return k !== 'site'; }).map(function (k) {
+          return '<button class="chip' + (theme === k ? ' on' : '') + '" data-kgt="' + k + '">' + THEME[k].label + '</button>';
+        }).join('');
+    } else {
+      chips = '<button class="chip on" data-kgt="' + theme + '">' + (THEME[theme] ? THEME[theme].label : '全部') + '</button>' +
+        '<button class="chip" data-kgt="all">全部四图</button>';
+    }
+    return '' +
+      '<div class="kg" data-kg="' + theme + '" id="kg-' + id + '">' +
+      '<div class="kg-toolbar">' +
+      '<span>交互查询：拖拽节点看关系，单击查看释义与出处</span>' + chips +
+      '</div>' +
+      '<canvas></canvas>' +
+      '<div class="kg-legend"><span><i style="background:#9c2f22"></i>文书 / 制度</span><span><i style="background:#3c5c54"></i>数术 / 概念</span><span><i style="background:#b06a2c"></i>食材 / 烹饪</span><span><i style="background:#a98441"></i>墓葬 / 人物</span><span><i style="background:#5b4a7a"></i>方技 / 缺口</span></div>' +
+      '</div>' +
+      '<div class="kg-detail" data-kgd="' + id + '"><p class="empty">点击图中任一节点，此处显示其释义、关联关系与来源。</p></div>';
+  }
+
+  function sectionHTML(sc) {
+    const themeName = THEME[sc.theme] ? THEME[sc.theme].label : '';
+    let out = '' +
+      '<section class="scroll-sec wrap fade" id="' + sc.id + '">' +
+      '<div class="sec-head"><span class="sec-no">' + ESC(sc.no) + '</span><h2 class="sec-title">' + ESC(sc.title) + '</h2></div>' +
+      '<p class="sec-kicker">' + ESC(sc.kicker) + '</p>' +
+      '<p class="lead">' + ESC(sc.lead) + '</p>' +
+      '<div class="quote">' + ESC(sc.quote) + '<span class="src">— ' + ESC(sc.quoteFrom) + '</span></div>';
+
+    out += '<div class="block-title">一 · 事实与出处</div>' + factsHTML(sc.facts);
+    out += '<div class="block-title">二 · AIGC 解说词：三种受众预设</div>' + tabsHTML(sc);
+    out += '<div class="block-title">三 · 简牍原文 · 释文 · 今译</div>' + slipsHTML(sc.slips || [], sc.id);
+    out += '<div class="block-title">四 · 知识图谱子图：' + ESC(themeName) + '</div>' + kgHTML(sc.theme, sc.id);
+    out += '<div class="block-title">五 · 出土场景信息</div>' + sceneHTML(sc.scene);
+    if (sc.id === 'j5') out += gapHTML();
+    out += '</section>';
+    return out;
+  }
+
+  /* ---------- 4. 图谱总览 / 检索 / 溯源 ---------- */
+  function overviewHTML() {
+    const cards = Object.keys(THEME).map(function (k) {
+      const n = E.filter(function (e) { return e.theme === k; }).length;
+      return '<div class="card"><span class="n">' + n + ' 个实体</span><h4>' + THEME[k].label + '</h4><p>' + glossOf(k) + '</p></div>';
+    }).join('');
+    return '' +
+      '<section class="scroll-sec wrap fade" id="overview">' +
+      '<div class="sec-head"><span class="sec-no">总览</span><h2 class="sec-title">四张子图怎么拼成一张网</h2></div>' +
+      '<p class="lead">四个子图不是四个孤立的知识库：它们共享同一批墓葬、人物与政区节点。虎溪山一号汉墓同时是《计簿》《阎昭》《食方》的出土单位，' +
+      '沅陵侯国则把户口田亩与“侯廷到长安”的里程串在同一份簿籍里；切到“全部四图”可以观察这种共享。</p>' +
+      '<div class="overview">' + cards + '</div>' +
+      '<div class="block-title">全图检索</div>' +
+      '<div class="search-bar"><input id="q" type="search" placeholder="输入关键词：牛 / 长安 / 小耗 / 复算 / 天鹅 …" aria-label="检索实体与简牍释文"><span class="hits" id="hits"></span></div>' +
+      '<div class="hit-list" id="hitlist"></div>' +
+      '<div class="block-title">知识图谱总图</div>' + kgHTML('all', 'overview', true) +
+      '</section>';
+  }
+
+  function glossOf(k) {
+    return {
+      site: '墓葬、人物、政区与出土单位：全网的锚点。',
+      gov: '《计簿》所见户口、田亩、牲畜、里程与身分统计。',
+      cal: '《阎昭》所见择日、神煞与五行相胜的知识框架。',
+      food: '《食方》所见食材、调味、烹饪动词与器具。',
+      occ: '方技、数术与“未见成篇律令”的缺口。'
+    }[k] || '';
+  }
+
+  function gapHTML() {
+    const rows = N.gapTable.map(function (r) {
+      return '<tr><td>' + ESC(r.doc) + '</td><td>' + ESC(r.scale) + '</td><td>' + ESC(r.use) + cite(r.s) + '</td></tr>';
+    }).join('');
+    return '<div class="block-title">附 · 阜阳双古堆M1 文献清单（部分）</div>' +
+      '<table class="plain"><thead><tr><th>篇目</th><th>规模</th><th>内容与用途</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function methodHTML() {
+    const m = N.method;
+    const li = function (arr) { return arr.map(function (t) { return '<li>' + ESC(t) + '</li>'; }).join(''); };
+    return '' +
+      '<section class="scroll-sec wrap fade" id="method">' +
+      '<div class="sec-head"><span class="sec-no">方法</span><h2 class="sec-title">怎么做的，以及不做什么</h2></div>' +
+      '<p class="lead">数字人文项目最容易犯的错，是把“看起来完整”当成“研究完成”。本页把边界写在前面。</p>' +
+      '<div class="block-title">一 · 收录范围与释文依据</div><ul class="method">' + li(m.scope) + '</ul>' +
+      '<div class="block-title">二 · AIGC 解说词的生成与比对</div><ul class="method">' + li(m.aigc) + '</ul>' +
+      '<div class="block-title">三 · 已知局限</div><ul class="method">' + li(m.limits) + '</ul>' +
+      '</section>';
+  }
+
+  function sourcesHTML() {
+    const rows = SR.map(function (s) {
+      const link = s.url && s.url.indexOf('http') === 0
+        ? '<a href="' + ESC(s.url) + '" target="_blank" rel="noopener">打开</a>'
+        : '<span style="color:#7d7167">书刊</span>';
+      return '<tr id="src-' + s.id + '"><td>' + s.id.replace('src_', '') + '</td><td>' + ESC(s.short) + '</td><td>' + ESC(s.full) + '</td><td>' + ESC(s.note) + '</td><td>' + link + '</td></tr>';
+    }).join('');
+    return '' +
+      '<section class="scroll-sec wrap fade" id="sources">' +
+      '<div class="sec-head"><span class="sec-no">溯源</span><h2 class="sec-title">来源表</h2></div>' +
+      '<p class="lead">页面中每一处角标（如 ' + cite('src_whu') + '）都对应下表中的一条。所有链接为公开可访问地址；专著与典籍注明版本，不提供链接。</p>' +
+      '<table class="plain"><thead><tr><th>编号</th><th>文献</th><th>出处</th><th>用于</th><th>链接</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="preset">访问日期：2026-12-27。引用格式建议：作者/机构《篇名》，出处，发布时间，URL（2026-12-27 访问）。</p>' +
+      '</section>';
+  }
+
+  /* ---------- 5. 知识图谱：Canvas 力导向 ---------- */
+  const Graphs = [];
+
+  function buildGraph(theme) {
+    const nodes = [], idx = Object.create(null);
+    const edges = [];
+
+    function add(e) {
+      if (idx[e.id] == null) {
+        idx[e.id] = nodes.length;
+        nodes.push({ id: e.id, e: e, x: 0, y: 0, vx: 0, vy: 0, deg: 0 });
+      }
+      return idx[e.id];
+    }
+
+    // 子图取法：主题内实体 + 一跳内的“锚点”（墓葬/人物/政区），不做传递闭包，
+    // 否则四个子图会被全网的连通性拉成一张图（Demo 阶段踩过的坑）。
+    let pool;
+    if (theme === 'all') {
+      pool = E.slice();
+    } else {
+      const core = E.filter(function (e) { return e.theme === theme; });
+      const coreIds = Object.create(null);
+      core.forEach(function (e) { coreIds[e.id] = 1; });
+      const keep = Object.create(null);
+      core.forEach(function (e) { keep[e.id] = 1; });
+      R.forEach(function (r) {
+        let other = null;
+        if (coreIds[r.head]) other = r.tail;
+        else if (coreIds[r.tail]) other = r.head;
+        if (!other) return;
+        const oe = eById[other];
+        if (!oe) return;
+        if (theme === 'site') {
+          if (oe.type === '文书') keep[other] = 1;
+        } else if (oe.theme === 'site') {
+          keep[other] = 1;
+        }
+      });
+      pool = E.filter(function (e) { return keep[e.id]; });
+    }
+    pool.forEach(add);
+
+    R.forEach(function (r) {
+      const a = idx[r.head], b = idx[r.tail];
+      if (a == null || b == null) return;
+      edges.push({ a: a, b: b, rel: r.rel });
+      nodes[a].deg++; nodes[b].deg++;
+    });
+
+    // 主题中心与初始位置
+    const themeKeys = ['site', 'gov', 'cal', 'food', 'occ'];
+    const centers = {};
+    const w = 1, h = 1;
+    themeKeys.forEach(function (k, i) {
+      const ang = (Math.PI * 2 * i) / themeKeys.length - Math.PI / 2;
+      centers[k] = { x: 0.5 + Math.cos(ang) * 0.3, y: 0.5 + Math.sin(ang) * 0.3 };
+    });
+
+    nodes.forEach(function (n) {
+      if (theme === 'all') {
+        const c = centers[n.e.theme] || { x: 0.5, y: 0.5 };
+        n.hx = c.x + (Math.random() - 0.5) * 0.17;
+        n.hy = c.y + (Math.random() - 0.5) * 0.17;
+      } else {
+        // 度数越高的节点越靠中心，形成“以文书为核心”的放射结构
+        const ang = Math.random() * Math.PI * 2;
+        const rr = 0.07 + 0.40 / (1 + n.deg * 0.30);
+        n.hx = 0.5 + Math.cos(ang) * rr * 1.55;
+        n.hy = 0.5 + Math.sin(ang) * rr;
+      }
+      n.x = w * n.hx; n.y = h * n.hy;
+      n.vx = n.vy = 0;
+    });
+
+    return { nodes: nodes, edges: edges, theme: theme, centers: centers };
+  }
+
+  function mountGraph(el) {
+    const canvas = el.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const detail = el.parentNode.querySelector('[data-kgd]');
+    const g = { el: el, canvas: canvas, ctx: ctx, detail: detail, theme: el.getAttribute('data-kg'), graph: null, selected: null, hover: null, W: 0, H: 0, dpr: 1 };
+    g.graph = buildGraph(g.theme);
+    resetGraph(g);
+    Graphs.push(g);
+
+    function resize() {
+      const rect = el.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.W = Math.max(280, rect.width);
+      const isOverview = el.id === 'kg-overview';
+      g.H = window.innerWidth < 760 ? (isOverview ? 420 : 360) : (isOverview ? 580 : 460);
+      canvas.width = g.W * dpr;
+      canvas.height = g.H * dpr;
+      canvas.style.height = g.H + 'px';
+      g.dpr = dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let drag = null;
+    function pos(ev) {
+      const r = canvas.getBoundingClientRect();
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+    function pick(p) {
+      let best = null, bd = 1e9;
+      g.graph.nodes.forEach(function (n) {
+        const d = Math.hypot(n.x - p.x, n.y - p.y);
+        const rad = radius(n) + 8;
+        if (d < rad && d < bd) { bd = d; best = n; }
+      });
+      return best;
+    }
+    canvas.addEventListener('pointerdown', function (ev) {
+      const p = pos(ev), n = pick(p);
+      if (n) {
+        drag = n; n.fixed = true;
+        select(g, n);
+        canvas.setPointerCapture(ev.pointerId);
+      }
+    });
+    canvas.addEventListener('pointermove', function (ev) {
+      const p = pos(ev);
+      if (drag) { drag.x = p.x; drag.y = p.y; drag.vx = drag.vy = 0; }
+      const n = pick(p);
+      g.hover = n;
+      canvas.style.cursor = n ? 'pointer' : 'default';
+    });
+    canvas.addEventListener('pointerup', function () { if (drag) { drag.fixed = false; drag = null; } });
+    canvas.addEventListener('pointerleave', function () { g.hover = null; if (drag) { drag.fixed = false; drag = null; } });
+
+    el.querySelectorAll('[data-kgt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        el.querySelectorAll('[data-kgt]').forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        g.theme = b.getAttribute('data-kgt');
+        g.graph = buildGraph(g.theme);
+        resetGraph(g);
+        g.selected = null;
+        if (detail) detail.innerHTML = '<p class="empty">点击图中任一节点，此处显示其释义、关联关系与来源。</p>';
+        resize();
+      });
+    });
+
+    requestAnimationFrame(function () { loop(g); });
+    return g;
+  }
+
+  function radius(n) {
+    return Math.min(24, 7 + Math.sqrt(n.deg) * 3.4);
+  }
+
+  function resetGraph(g) {
+    const nodes = g.graph.nodes;
+    if (!nodes.length) return;
+    nodes.forEach(function (n) {
+      n.x = n.hx * g.W;
+      n.y = n.hy * g.H;
+      n.vx = n.vy = 0;
+      n.fixed = false;
+    });
+    // 预热
+    for (let i = 0; i < 220; i++) step(g, true);
+  }
+
+  function step(g, quiet) {
+    const nodes = g.graph.nodes, edges = g.graph.edges;
+    const W = g.W || 600, H = g.H || 420;
+    const n0 = nodes.length;
+    const k = n0 > 52 ? 2400 : n0 > 30 ? 3300 : 4600;
+    const rest = n0 > 52 ? 78 : n0 > 30 ? 100 : 120;
+    const grav = n0 > 52 ? 0.05 : 0.022;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 1) { d2 = 1; dx = Math.random() - 0.5; dy = Math.random() - 0.5; }
+        const d = Math.sqrt(d2);
+        const f = k / d2;
+        const fx = (dx / d) * f, fy = (dy / d) * f;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+    edges.forEach(function (e) {
+      const a = nodes[e.a], b = nodes[e.b];
+      let dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.max(1, Math.hypot(dx, dy));
+      const f = (d - rest) * 0.028;
+      const fx = (dx / d) * f, fy = (dy / d) * f;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    });
+    nodes.forEach(function (n) {
+      // 向主题中心弱吸引
+      const hx = n.hx * W, hy = n.hy * H;
+      n.vx += (hx - n.x) * grav;
+      n.vy += (hy - n.y) * grav;
+      if (n.fixed) { n.vx = n.vy = 0; return; }
+      n.vx *= 0.82; n.vy *= 0.82;
+      n.x += n.vx; n.y += n.vy;
+      const pad = 26;
+      if (n.x < pad) { n.x = pad; n.vx *= -0.4; }
+      if (n.x > W - pad) { n.x = W - pad; n.vx *= -0.4; }
+      if (n.y < pad) { n.y = pad; n.vy *= -0.4; }
+      if (n.y > H - pad) { n.y = H - pad; n.vy *= -0.4; }
+      n.x = Math.max(pad, Math.min(W - pad, n.x));
+      n.y = Math.max(pad, Math.min(H - pad, n.y));
+    });
+  }
+
+  function colorOf(e) {
+    if (e.theme === 'site') return '#a98441';
+    if (e.theme === 'gov') return e.type === '文书' || e.type === '制度' ? '#9c2f22' : '#c0765c';
+    if (e.theme === 'cal') return e.type === '文书' || e.type === '篇目' ? '#3c5c54' : '#6f8b80';
+    if (e.theme === 'food') return e.type === '文书' ? '#8a4a12' : '#b06a2c';
+    if (e.theme === 'occ') return e.type === '缺口' ? '#2b2438' : '#5b4a7a';
+    return '#7d7167';
+  }
+
+  function loop(g) {
+    step(g, false);
+    draw(g);
+    requestAnimationFrame(function () { loop(g); });
+  }
+
+  function draw(g) {
+    const ctx = g.ctx, nodes = g.graph.nodes, edges = g.graph.edges;
+    ctx.clearRect(0, 0, g.W, g.H);
+
+    // 边
+    edges.forEach(function (e) {
+      const a = nodes[e.a], b = nodes[e.b];
+      const hot = g.selected && (g.selected === a || g.selected === b);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = hot ? 'rgba(156,47,34,.55)' : 'rgba(120,100,72,.22)';
+      ctx.lineWidth = hot ? 1.4 : 0.8;
+      ctx.stroke();
+    });
+
+    // 节点
+    nodes.forEach(function (n) {
+      const r = radius(n);
+      const isSel = g.selected === n, isHov = g.hover === n;
+      const c = colorOf(n.e);
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = c;
+      ctx.globalAlpha = isSel || isHov ? 1 : 0.86;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      if (isSel) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = '#9c2f22';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      const dense = nodes.length > 46;
+      if (!dense || isSel || isHov || n.deg >= 4) {
+        const label = n.e.label.length > 8 ? n.e.label.slice(0, 8) : n.e.label;
+        ctx.font = (isSel || isHov ? '600 12px ' : '11px ') + '"Noto Sans SC","PingFang SC",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = 'rgba(247,239,223,.85)';
+        ctx.fillRect(n.x - tw / 2 - 2, n.y + r + 3, tw + 4, 15);
+        ctx.fillStyle = isSel ? '#9c2f22' : '#3a3128';
+        ctx.fillText(label, n.x, n.y + r + 4);
+      }
+    });
+  }
+
+  function select(g, n) {
+    const e = n.e;
+    // 同主题其他图同步取消选中
+    if (g.detail) {
+      const rels = R.filter(function (r) { return r.head === e.id || r.tail === e.id; });
+      const list = rels.length
+        ? '<ul class="rel">' + rels.map(function (r) {
+          const other = r.head === e.id ? r.tail : r.head;
+          const oe = eById[other];
+          const dir = r.head === e.id ? '—' + r.rel + '→' : '←' + r.rel + '—';
+          return '<li>' + ESC(e.label) + ' <b>' + ESC(dir) + '</b> ' + ESC(oe ? oe.label : other) + cite(r.source) + '</li>';
+        }).join('') + '</ul>'
+        : '<p class="empty">该节点暂无已标注的关系。本项目只著录有来源支撑的关系，宁缺不补。</p>';
+      g.detail.innerHTML = '' +
+        '<p class="t">' + ESC(e.label) + '</p>' +
+        '<p class="ty">' + ESC(e.type) + ' · ' + ESC(THEME[e.theme] ? THEME[e.theme].label : e.theme) + '</p>' +
+        '<p class="g">' + ESC(e.gloss) + cite(e.source) + '</p>' + list;
+    }
+    g.selected = n;
+  }
+
+  /* ---------- 6. 检索 ---------- */
+  function bindSearch() {
+    const input = document.getElementById('q');
+    const listEl = document.getElementById('hitlist');
+    const hitsEl = document.getElementById('hits');
+    if (!input) return;
+
+    function run() {
+      const q = input.value.trim();
+      if (!q) { listEl.innerHTML = ''; hitsEl.textContent = ''; return; }
+      const hits = [];
+      E.forEach(function (e) {
+        if ((e.label + e.gloss + e.type).indexOf(q) >= 0) {
+          hits.push({ kind: '实体', name: e.label, desc: e.gloss, target: e.theme, node: e.id });
+        }
+      });
+      S.forEach(function (s) {
+        if ((s.reading + s.modern + s.glyph + s.doc).indexOf(q) >= 0) {
+          hits.push({ kind: '简牍', name: s.doc + ' ' + s.no, desc: s.reading.slice(0, 46) + '…', target: s.id, slip: s.id });
+        }
+      });
+      hitsEl.textContent = '命中 ' + hits.length + ' 条';
+      listEl.innerHTML = hits.slice(0, 40).map(function (h, i) {
+        return '<button class="hit" data-i="' + i + '"><span class="tg">' + h.kind + '</span><b>' + ESC(h.name) + '</b><span>' + ESC(h.desc) + '</span></button>';
+      }).join('') || '<p class="empty">没有命中。试试“牛”“长安”“复算”“小耗”。</p>';
+
+      listEl.querySelectorAll('.hit').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const h = hits[+b.getAttribute('data-i')];
+          if (h.slip) {
+            const el = document.getElementById('slip-' + h.slip);
+            const sec = el ? el.closest('.scroll-sec') : null;
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (el) {
+              el.style.transition = 'box-shadow .4s';
+              el.style.boxShadow = '0 0 0 2px #9c2f22';
+              setTimeout(function () { el.style.boxShadow = 'none'; }, 2200);
+            }
+          } else {
+            const sec = document.getElementById(h.target === 'site' ? 'j1' : h.target === 'gov' ? 'j2' : h.target === 'cal' ? 'j3' : h.target === 'food' ? 'j4' : 'j5');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            Graphs.forEach(function (g) {
+              if (g.theme !== 'all' && g.theme !== 'site' && g.detail) {
+                const n = g.graph.nodes.filter(function (x) { return x.e.id === h.node; })[0];
+                if (n) { select(g, n); }
+              }
+            });
+          }
+        });
+      });
+    }
+    input.addEventListener('input', run);
+  }
+
+  /* ---------- 7. 渲染 ---------- */
+  function render() {
+    const root = document.getElementById('app');
+    let html = heroHTML();
+    html += '<nav class="rail" id="rail"><div class="prog" id="prog"></div>';
+    html += '<a href="#j1">卷一 封土之下</a>';
+    N.scrolls.slice(1).forEach(function (sc) { html += '<a href="#' + sc.id + '">' + ESC(sc.no + ' ' + sc.title) + '</a>'; });
+    html += '<a href="#overview">四图总览</a><a href="#method">方法</a><a href="#sources">来源</a></nav>';
+
+    html += '<main>' + N.scrolls.map(sectionHTML).join('');
+    html += overviewHTML() + methodHTML() + sourcesHTML() + '</main>';
+    html += '<footer><span>侯国简牍 · 数字叙事与知识图谱　|　组号 10</span><span>本页所有史料信息均标注来源；解说词为 AIGC 生成并逐条核校</span></footer>';
+
+    root.innerHTML = html;
+
+    // 卷内交互
+    N.scrolls.forEach(function (sc) {
+      const box = root.querySelector('[data-narr="' + sc.id + '"]');
+      const preset = box ? box.parentNode.querySelector('.preset') : null;
+      root.querySelectorAll('.tab[data-sc="' + sc.id + '"]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          root.querySelectorAll('.tab[data-sc="' + sc.id + '"]').forEach(function (b) { b.classList.remove('on'); });
+          btn.classList.add('on');
+          const aud = btn.getAttribute('data-aud');
+          box.innerHTML = paragraphs(sc, aud);
+          const a = N.audiences.filter(function (x) { return x.id === aud; })[0];
+          if (preset) preset.textContent = '当前受众预设：' + a.preset;
+        });
+      });
+    });
+
+    // 图谱
+    root.querySelectorAll('.kg').forEach(mountGraph);
+    // 默认选中各卷核心文书节点
+    const hub = { j2: 'E_JB', j3: 'E_YZ', j4: 'E_SF', j5: 'E_WW', j1: 'E_HX', overview: 'E_HX' };
+    Graphs.forEach(function (g) {
+      const id = hub[g.el.id.replace('kg-', '')];
+      if (!id) return;
+      const n = g.graph.nodes.filter(function (x) { return x.e.id === id; })[0];
+      if (n) select(g, n);
+    });
+
+    bindSearch();
+
+    // 淡入
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06 });
+    root.querySelectorAll('.fade').forEach(function (el) { io.observe(el); });
+
+    // 进度条 + 导航高亮
+    const rail = document.getElementById('rail');
+    const prog = document.getElementById('prog');
+    const links = Array.prototype.slice.call(rail.querySelectorAll('a'));
+    function onScroll() {
+      const h = document.documentElement;
+      const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+      prog.style.width = (p * 100) + '%';
+      let cur = links[0];
+      links.forEach(function (a) {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t && t.getBoundingClientRect().top < 120) cur = a;
+      });
+      links.forEach(function (a) { a.classList.toggle('on', a === cur); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 来源角标点击
+    document.addEventListener('click', function (ev) {
+      const a = ev.target.closest && ev.target.closest('.cite');
+      if (!a) return;
+      const id = a.getAttribute('data-src');
+      const row = document.getElementById('src-' + id);
+      if (row) {
+        setTimeout(function () {
+          row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          row.style.background = 'rgba(156,47,34,.12)';
+          setTimeout(function () { row.style.background = ''; }, 2400);
+        }, 60);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+})();
+
+</script>
+</body>
+</html>
