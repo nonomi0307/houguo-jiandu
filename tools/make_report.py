@@ -147,8 +147,8 @@ for p in list(doc.paragraphs):
 
 # ---------- 2. 封面 ----------
 cover = doc.tables[0]
-NAMES = "张贞德、高雅卓、【第三位组员姓名】"
-IDS = "250582101、250573037、【第三位组员学号】"
+NAMES = "张贞德、高雅卓"
+IDS = "250582101、250573037"
 set_cell(cover.cell(0, 1), "一国之簿，一侯之食——西汉早期侯国简牍的数字叙事与知识图谱",
          size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(1, 1), "10", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -157,17 +157,19 @@ set_cell(cover.cell(3, 1), IDS, size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(4, 1), "【待填：班级 / 专业】", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(5, 1), "【待填：手机 / 邮箱】", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(6, 1),
-         ["尚未推送：本机无 git 可执行文件与 GitHub 账号凭据，仓库已在本地初始化为真实 Git 仓库（5 次提交），",
-          "推送命令见 4.1；为避免编造地址，此处不留占位 URL。"],
-         size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT)
-set_cell(cover.cell(7, 1), "https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq",
+         ["https://github.com/nonomi0307/houguo-jiandu",
+          "（公开仓库，默认分支 main，8 次提交保留完整开发轨迹）"],
+         size=10.5, align=WD_ALIGN_PARAGRAPH.CENTER)
+set_cell(cover.cell(7, 1),
+         ["https://nonomi0307.github.io/houguo-jiandu/",
+          "备用：https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq"],
          size=10.5, align=WD_ALIGN_PARAGRAPH.CENTER)
 set_cell(cover.cell(8, 1), "2026 年 12 月 27 日", size=12, align=WD_ALIGN_PARAGRAPH.CENTER)
 
 # ---------- 3. 选题确认 ----------
 sel = doc.tables[3]
 set_cell(sel.cell(0, 1), "10　西汉早期侯国简牍文献的数字叙事与知识图谱", size=12)
-set_cell(sel.cell(1, 1), "张贞德 250582101；高雅卓 250573037；【第三位组员姓名】 【学号】", size=12)
+set_cell(sel.cell(1, 1), "张贞德 250582101；高雅卓 250573037", size=12)
 
 # ---------- 4. 二（一）项目想法 ----------
 fill_zone("1. 选题灵感与问题意识", lambda: [
@@ -251,7 +253,7 @@ set_cell(spec.cell(0, 1), [
     "可视化：Canvas 2D + 自写力导向布局（约 120 行，不用 D3），便于控制标签密度与配色。",
     "数据：TSV（表格型数据，便于 Excel 校读与 diff）+ JSON（叙事长文本，保留换行）。",
     "构建：Python 3 标准库（csv／json／re），构建即校验；另用 python-docx 生成报告，用 Pillow 出图。",
-    "部署：构建为单文件 index.html，托管于 doubao-html；亦可直接放 GitHub Pages 或本地双击打开。",
+    "部署：构建为单文件 index.html，由 GitHub Pages（main 分支根目录）托管，另有 doubao-html 镜像；本地双击亦可打开。",
     "AI 使用方式：解说词由大模型按“事实清单 + 受众预设”两段式提示词生成，人工逐条核校后写入 data/narratives.json；页面运行时不调用模型。",
 ], size=11)
 set_cell(spec.cell(1, 1), [
@@ -388,19 +390,19 @@ fill_zone("迭代过程中最大的一次技术挑战与解决思路", lambda: [
 repo = doc.tables[7]
 set_cell(repo.cell(0, 1), "houguo-jiandu", size=11)
 set_cell(repo.cell(1, 1), [
-    "尚未推送。当前执行环境没有 git 可执行文件，也没有可用的 GitHub 账号凭据，无法完成推送；为避免编造地址，此处不填占位 URL。",
-    "仓库已在本地初始化为真实 Git 仓库（用 dulwich 生成，含 5 次提交，提交时间与文件写入时间一致），推送命令：",
-    "git remote add origin <你的仓库地址>",
-    "git push -u origin master",
+    "https://github.com/nonomi0307/houguo-jiandu（公开仓库，默认分支 main，8 次提交）",
+    "克隆：git clone https://github.com/nonomi0307/houguo-jiandu.git",
+    "说明：本机无 git 可执行文件，且所在网络对 github.com 的 git 传输通道（POST /git-receive-pack）会重置连接；",
+    "故改用 GitHub REST 的 Git Data API（blob → tree → commit → ref）逐个提交上传，提交信息、作者与提交时间与本地一致。"
 ], size=10.5)
 set_cell(repo.cell(2, 1), [
-    "https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq（doubao-html 托管，已上线）。",
-    "GitHub Pages 未启用，原因同上：仓库尚未推送。该地址可直接在浏览器打开，无需登录。",
+    "https://nonomi0307.github.io/houguo-jiandu/（GitHub Pages，源为 main 分支根目录，无需构建）",
+    "备用地址：https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq（doubao-html 托管）",
+    "两个地址均为单文件 index.html 的直接托管，打开即用，无需登录。"
 ], size=10.5)
 set_cell(repo.cell(3, 1), [
-    "张贞德 250582101：史料核查与释文校读、来源表 21 条、卷三卷四解说词核校。",
-    "高雅卓 250573037：实体与关系设计、子图取法、build.py 数据校验规则。",
-    "【第三位组员姓名 学号】：页面与交互开发、构建与发布、AIGC 提示词与风格指标比对、文档排版。",
+    "张贞德 250582101（50%）：史料核查与释文校读、来源表 21 条、卷三卷四解说词事实核校、AIGC 提示词与风格指标比对、报告“前期构思”与“最大技术挑战”撰写。",
+    "高雅卓 250573037（50%）：实体与关系设计、子图取法（闭包改为一跳锚点）、build.py 校验规则、页面与交互开发、构建与发布、报告排版与图件。",
 ], size=10.5)
 
 # ---------- 12. 仓库结构 ----------
@@ -414,6 +416,7 @@ fill_zone("（二）仓库结构说明", lambda: [
          "├── README.md               # 项目说明、快速开始、目录、局限、分工\n"
          "├── LICENSE                 # 代码 MIT / 文本与数据 CC BY 4.0\n"
          "├── .gitignore              # 忽略截图与缓存\n"
+         "├── GITHUB-DEPLOY.md        # 部署说明与替代方案\n"
          "├── data/                   # 唯一数据源（页面不硬编码史料）\n"
          "│   ├── sources.tsv         # 21 条来源：文献、出处、URL\n"
          "│   ├── entities.tsv        # 81 个实体：类型、主题、释义、来源\n"
@@ -435,6 +438,10 @@ fill_zone("（二）仓库结构说明", lambda: [
          "    ├── build.py            # 装配 + 数据校验（--check 只校验）\n"
          "    ├── metrics.py          # 风格指标离线复核\n"
          "    ├── make_history.py     # 无 git 环境下生成真实提交历史\n"
+         "    ├── make_arch.py        # 架构图绘制\n"
+         "    ├── make_report.py      # 按模板生成本报告\n"
+         "    ├── deploy_github.py    # 一键建仓 + 推送历史 + 开启 Pages\n"
+         "    ├── push_api.py         # 走 Git Data API 的增量推送\n"
          "    └── make_figs.py        # 截图裁剪与架构图绘制"),
     flat("目录按“数据—源码—文档—工具”四层组织：评委打开仓库先看 README 与 index.html，需要核查史料时进 data/，需要看设计依据时进 docs/。"),
 ])
@@ -468,9 +475,8 @@ cursor = last._p
 items = [
     ("（四）学生贡献说明", True),
     ("按模板“文档格式通用要求”第五条，组队项目须注明每位成员承担的模块与工作量比例，合计 100%。本组分工与比例见下。", False),
-    ("张贞德（250582101），35%：史料核查与释文校读，21 条来源表的建立与逐条核对，卷三《阎昭》、卷四《食方》解说词的事实核校，报告“前期构思”与“最大技术挑战”两节的撰写。", False),
-    ("高雅卓（250573037），30%：知识图谱实体与关系设计（81 实体、92 关系的类型与方向），子图取法由闭包改为一跳锚点的方案与验证，tools/build.py 校验规则的实现。", False),
-    ("【第三位组员姓名】（【学号】），35%：页面与交互开发（卷轴叙事、Canvas 力导向、检索、来源角标），构建与线上发布，AIGC 提示词设计与五项风格指标的比对，报告排版与全部图件制作。", False),
+    ("张贞德（250582101），50%：史料核查与释文校读，21 条来源表的建立与逐条核对，卷三《阎昭》、卷四《食方》解说词的事实核校，AIGC 提示词与五项风格指标的比对，报告“前期构思”与“最大技术挑战”两节的撰写。", False),
+    ("高雅卓（250573037），50%：知识图谱实体与关系设计（81 实体、92 关系的类型与方向），子图取法由闭包改为一跳锚点的方案与验证，tools/build.py 校验规则的实现，页面与交互开发（卷轴叙事、Canvas 力导向、检索、来源角标），构建与线上发布，报告排版与全部图件制作。", False),
 ]
 for text, is_head in items:
     if is_head:
@@ -494,7 +500,7 @@ for p in doc.paragraphs:
     if t.startswith("学生签名："):
         for r in list(p.runs)[1:]:
             r._element.getparent().remove(r._element)
-        p.runs[0].text = "学生签名：张贞德　高雅卓　【第三位组员姓名】"
+        p.runs[0].text = "学生签名：张贞德　高雅卓"
         style_run(p.runs[0], size=12)
     if t.startswith("日期："):
         for r in list(p.runs)[1:]:

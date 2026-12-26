@@ -3,7 +3,9 @@
 > 把西汉早期侯国墓葬出土的简牍（沅陵虎溪山《计簿》《阎昭》《食方》，阜阳双古堆、长沙马王堆为参照）拆成四张小型知识图谱，
 > 用卷轴式网页串成一条可交互的叙事线，并对同一组事实做三种受众预设的 AIGC 解说词，量化比对 LLM 的语言风格差异。
 
-**在线体验**：https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq
+**在线访问（GitHub Pages）**：https://nonomi0307.github.io/houguo-jiandu/
+**仓库**：https://github.com/nonomi0307/houguo-jiandu
+**备用访问（doubao-html 托管）**：https://4m9e19acfun18.doubao.link/app/app_17mrnxqvddq
 
 课程：数字人文微专业《智用AIGC：从原理到人文创新》期末作业　|　组号 10
 
@@ -29,6 +31,12 @@
 
 ### 直接看
 双击 `index.html` 即可（单文件、无网络依赖、无构建工具）。
+
+### 克隆仓库
+```bash
+git clone https://github.com/nonomi0307/houguo-jiandu.git
+cd houguo-jiandu
+```
 
 ### 本地起一个静态服务（推荐，避免部分浏览器的本地文件限制）
 ```bash
@@ -61,6 +69,8 @@ houguo-jiandu/
 ├── index.html              # 构建产物：单文件页面（发布用）
 ├── README.md
 ├── LICENSE                 # 代码 MIT / 文本与数据 CC BY 4.0
+├── .gitignore
+├── GITHUB-DEPLOY.md        # 部署说明（含 github.com 通道异常时的替代方案）
 ├── data/                   # 唯一数据源（页面不硬编码史料）
 │   ├── sources.tsv         # 21 条来源：文献、出处、URL
 │   ├── entities.tsv        # 81 个实体：类型、主题、释义、来源
@@ -77,9 +87,16 @@ houguo-jiandu/
 │   ├── template.html       # 页面骨架（占位符）
 │   ├── styles.css          # 卷轴视觉
 │   └── app.js              # 渲染、图谱、指标、检索
+├── docs/shots/             # 报告与文档用图（架构图、界面截图）
 └── tools/
     ├── build.py            # 装配 + 数据校验
-    └── metrics.py          # 风格指标离线复核
+    ├── metrics.py          # 风格指标离线复核
+    ├── make_figs.py        # 页面截图裁剪
+    ├── make_arch.py        # 架构图绘制
+    ├── make_history.py     # 无 git 环境下生成真实提交历史
+    ├── make_report.py      # 按模板生成报告 docx
+    ├── deploy_github.py    # 一键建仓 + 推送历史 + 开启 Pages
+    └── push_api.py         # 走 Git Data API 增量推送与校验
 ```
 
 ## 五、数据与来源
@@ -101,7 +118,7 @@ houguo-jiandu/
 | 数据 | TSV + JSON | 便于用 Excel/文本编辑器直接改，便于 diff |
 | 构建 | Python 3 标准库 | `tools/build.py`，含数据一致性校验 |
 | 字体 | Noto Serif SC / Noto Sans SC（自托管镜像） | 加载失败时回退到系统宋体/苹方 |
-| 部署 | 单文件静态页 | 本地双击可用；线上为 doubao-html 托管，亦可直接放 GitHub Pages |
+| 部署 | 单文件静态页 | GitHub Pages（分支 `main` 根目录）在线托管；另有 doubao-html 镜像地址；本地双击亦可用 |
 
 运行依赖：Python ≥ 3.8（仅构建与复核需要，浏览页面不需要）。
 
@@ -131,11 +148,10 @@ houguo-jiandu/
 
 ## 九、分工
 
-| 成员 | 负责模块 |
-| --- | --- |
-| 张贞德 250582101 | 史料核查与释文校读、来源表、卷三卷四解说词核校 |
-| 高雅卓 250573037 | 知识图谱实体与关系设计、子图取法、数据校验脚本 |
-| 待补（第三位组员） | 页面与交互开发、构建脚本、AIGC 提示词与风格比对、文档排版 |
+| 成员 | 负责模块 | 工作量 |
+| --- | --- | --- |
+| 张贞德 250582101 | 史料核查与释文校读、来源表 21 条、卷三卷四解说词事实核校、AIGC 提示词与风格指标比对、报告“前期构思”与“最大技术挑战”撰写 | 50% |
+| 高雅卓 250573037 | 知识图谱实体与关系设计、子图取法（闭包改为一跳锚点）、`tools/build.py` 校验规则、页面与交互开发、构建与发布、报告排版与图件 | 50% |
 
 ## 十、开源协议
 

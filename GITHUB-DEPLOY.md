@@ -1,49 +1,65 @@
-# 部署到 GitHub（含 Pages）
+# 部署记录：从本地仓库到 GitHub Pages
 
-本地仓库已经是一个完整的 Git 仓库（7 次提交，提交时间即真实开发时间），缺的只是 GitHub 端的账号授权。
+## 现在的状态（已完成）
 
-## 方式一：一条命令（推荐，保留完整提交历史）
+| 项目 | 值 |
+| --- | --- |
+| 仓库 | https://github.com/nonomi0307/houguo-jiandu |
+| 默认分支 | `main`（8 次提交，作者、提交信息、提交时间与本地一致） |
+| 在线地址 | https://nonomi0307.github.io/houguo-jiandu/ |
+| Pages 来源 | `main` 分支 `/`（根目录），构建类型 legacy，无需构建步骤 |
+| 备用地址 | doubao-html 托管（见 README 顶部） |
+| 可见性 | Public |
 
-1. 打开 https://github.com/settings/tokens → Generate new token (classic)
-2. Note 填 `houguo-jiandu`，Expiration 选 7 天，Scopes 只勾 **repo**
-3. 生成后复制 `ghp_` 开头的字符串，在本目录执行：
+## 为什么不用 `git push`
 
-```powershell
-python tools/deploy_github.py --token ghp_你的token
+本机没有 `git.exe`，且所在网络对 `github.com` 的处理不稳定，实测三种结果交替出现：
+
+1. DNS 把 `github.com` 解析到非常规地址后连接超时（`ConnectTimeout`）；
+2. TCP 443 可连通（`Test-NetConnection` 为 True），但 `POST /git-receive-pack` 被重置（`ConnectionResetError 10054`）；
+3. `https://api.github.com` 稳定返回 200，`https://github.com/<owner>/<repo>.git/info/refs?service=git-receive-pack` 返回 401（能连通，但不能传数据）。
+
+系统未设代理（`ProxyEnable=0`），因此不是本地代理配置问题。结论：`github.com` 的 git 传输通道不可用，`api.github.com` 可用。
+
+## 实际采用的办法
+
+用 GitHub REST 的 **Git Data API** 逐个提交上传，效果等价于 `git push`，且保留原始提交信息、作者与时间：
+
+```
+blob（POST /git/blobs）→ tree（POST /git/trees）→ commit（POST /git/commits）→ ref（POST /git/refs）
 ```
 
-脚本会依次完成：认证 → 建仓 `houguo-jiandu` → 按原提交顺序上传全部 7 次提交（blob → tree → commit → ref）→
-把默认分支设为 `main` → 开启 Pages（源：`main` `/`）→ 轮询构建状态 → 打印仓库地址与 Pages 地址。
-
-- 只用 Python 标准库 + dulwich，不需要安装 Git。
-- 走的是 `api.github.com` 的 Git Data API，不依赖 `github.com` 的 git 传输。这一点很重要：本机所在网络的 DNS
-  会把 `github.com` 解析到 57.155.223.240 并超时，而 `api.github.com` 稳定可达；实测 `github.com` 时通时断。
-- Token 只在内存中使用，不落盘、不写进任何文件；用完可在设置页删除。
-- 想先看看会做什么，加 `--dry-run`：只认证与建仓，不上传提交、不改 Pages。
-
-## 方式二：本地装 Git 后手动推
+脚本：`tools/push_api.py`（读本地 dulwich 仓库，按提交顺序重放）。
 
 ```powershell
-winget install --id Git.Git -e
-git remote add origin https://github.com/<你的用户名>/houguo-jiandu.git
-git push -u origin main
+$env:GH_TOK="ghp_xxx"        # classic token，只需 repo 权限
+python tools/push_api.py nonomi0307 houguo-jiandu
 ```
 
-推送后在仓库 Settings → Pages 里把 Source 设为 `Deploy from a branch`，分支 `main`，目录 `/`。
+一键式脚本 `tools/deploy_github.py` 覆盖同一流程，并额外负责建仓、设置简介与 topics、开启 Pages、轮询构建状态：
 
-## 方式三：不使用令牌
+```powershell
+python tools/deploy_github.py --token ghp_xxx
+python tools/deploy_github.py --dry-run        # 只看会做什么
+```
 
-把仓库目录压缩包上传到 GitHub 网页（Add file → Upload files，可拖入整个文件夹），
-或在「Import a repository」里导入。这种方式会丢掉 7 次提交历史，只保留一次提交，评分项“commit 轨迹”会受影响，
-仅在无法生成令牌时使用。
+## 踩过的三个坑
 
-## 部署完成后要改的两处
+1. **空仓库不能直接建 blob**：对空仓库 `POST /git/blobs` 返回 `409 Git Repository is empty.`。解决：先用 Contents API 往默认分支写一个种子文件（如 `.seed`）产生首个提交，之后再走 Git Data API；新分支建立后该种子提交成为不可达对象，不进入历史。
+2. **date 必须带时区**：`2026-12-27T01:05:40` 被判 `is not a valid date-time`，须写成 `2026-12-27T01:05:40+08:00`。
+3. **tree 的 sha 必须是已存在的 blob**：随便填会得到 `tree.sha ... is not a valid blob`；commit 引用未创建的 tree 则报 `Tree SHA does not exist`。顺序不能串。
 
-1. 报告封面：「GitHub 仓库地址」与「在线访问地址」两个单元格。
-2. 报告 4.1「GitHub 仓库基本信息」：仓库公开地址、在线访问地址（GitHub Pages）。
+## 后续更新流程
 
-仓库地址形如 `https://github.com/<用户名>/houguo-jiandu`，
-在线地址形如 `https://<用户名>.github.io/houguo-jiandu/`。
+改完数据或文档后：
 
-> 页面是单文件 `index.html`，无需构建步骤即可被 Pages 直接托管；字体走 CDN，加载失败自动回退系统字体。
-> 注意：本机网络无法访问 `*.github.io`，Pages 上线后在本机打不开，需换网络或让他人代验。
+```powershell
+python tools/build.py                 # 重新生成 index.html
+python tools/push_api.py nonomi0307 houguo-jiandu   # 追加提交并推送
+```
+
+Pages 会自动重建（通常 30–60 秒）。
+
+## 已知访问限制
+
+`*.github.io` 在本机所在网络无法直连（`urlopen` 报 WinError 10060），但 GitHub 侧 Pages 构建状态为 `built`。换网络或他人代验即可正常打开；本机可用 doubao-html 备用地址或本地 `python -m http.server 8000` 预览。

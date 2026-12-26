@@ -11,3 +11,7 @@ shot_*.png
 # 编辑器
 .vscode/
 .idea/
+
+# 报告截图中间产物
+report_full*.png
+docs/shots/fig7_sources.png
